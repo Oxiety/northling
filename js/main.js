@@ -45,7 +45,7 @@ const applyTheme=theme=>{
     themeButton.title=value==='dark'?'Светлая тема':'Тёмная тема';
   }
   const meta=$('meta[name="theme-color"]');
-  if(meta){const isWebdev=document.body&&document.body.classList.contains('webdev-page');meta.content=isWebdev?(value==='light'?'#eff8f0':'#04200f'):(value==='light'?'#a4dcfa':'#071a3f')}
+  if(meta){const isWebdev=document.body&&document.body.classList.contains('webdev-page');meta.content=isWebdev?(value==='light'?'#eff8f0':'#04200f'):(value==='light'?'#cdc0ff':'#1a0e52')}
 };
 let initialTheme=document.documentElement.dataset.theme||'dark';
 try{const storedTheme=localStorage.getItem('northling-theme');if(storedTheme==='light'||storedTheme==='dark')initialTheme=storedTheme}catch{}
@@ -55,6 +55,10 @@ if(themeButton)themeButton.addEventListener('click',()=>{
   applyTheme(next);
   try{localStorage.setItem('northling-theme',next)}catch{}
 });
+
+/* ——— часы в трее ——— */
+const clock=$('#clock');
+if(clock){const tick=()=>{clock.textContent=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,15000)}
 
 /* ——— меню ——— */
 const toggle=$('.nav-toggle'),nav=$('nav');

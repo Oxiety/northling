@@ -45,7 +45,7 @@ const applyTheme=theme=>{
     themeButton.title=value==='dark'?'Светлая тема':'Тёмная тема';
   }
   const meta=$('meta[name="theme-color"]');
-  if(meta){const isWebdev=document.body&&document.body.classList.contains('webdev-page');meta.content=isWebdev?(value==='light'?'#eff8f0':'#030806'):(value==='light'?'#f4f2f8':'#090a12')}
+  if(meta){const isWebdev=document.body&&document.body.classList.contains('webdev-page');meta.content=isWebdev?(value==='light'?'#eff8f0':'#04200f'):(value==='light'?'#a4dcfa':'#071a3f')}
 };
 let initialTheme=document.documentElement.dataset.theme||'dark';
 try{const storedTheme=localStorage.getItem('northling-theme');if(storedTheme==='light'||storedTheme==='dark')initialTheme=storedTheme}catch{}

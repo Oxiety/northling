@@ -1,0 +1,505 @@
+{
+  "telegram": "m0rning_glory",
+  "artists": [
+    {
+      "name": "Oasis",
+      "image": "/img/uploads/2026-11-11-013238883-k2aul.png",
+      "albums": [
+        {
+          "title": "Definitely Maybe",
+          "tracks": [
+            {
+              "title": "Rock 'n' Roll Star",
+              "file": "https://audio.jukehost.co.uk/01a1c7d1-e945-707f-a890-f3c09add5493"
+            },
+            {
+              "title": "Shakermaker",
+              "file": "https://audio.jukehost.co.uk/01a1c7d1-e90d-7367-848d-ba99434d28e2"
+            },
+            {
+              "title": "Live Forever",
+              "file": "https://audio.jukehost.co.uk/01a1c7d1-e8be-72c4-b26c-36c151b7004f"
+            },
+            {
+              "title": "Up In The Sky",
+              "file": "https://audio.jukehost.co.uk/01a1c7d1-e89d-73b1-9857-3f761de74991"
+            },
+            {
+              "title": "Columbia",
+              "file": "https://audio.jukehost.co.uk/01a1c7d1-e9a8-702e-bd7b-06a0d457f3f0"
+            },
+            {
+              "title": "Supersonic",
+              "file": "https://audio.jukehost.co.uk/01a1c7d1-e8dd-7321-bc47-7f04fc5ba859"
+            },
+            {
+              "title": "Bring It On Down",
+              "file": "https://audio.jukehost.co.uk/01a1c7d1-e823-715c-ba80-071eb78ac65d"
+            },
+            {
+              "title": "Cigarettes & Alcohol",
+              "file": "https://audio.jukehost.co.uk/01a1c7d1-e8e8-7361-babf-c792f83ef100"
+            },
+            {
+              "title": "Digsy's Dinner",
+              "file": "https://audio.jukehost.co.uk/01a1c7d1-e682-7023-8b5f-3423a060f55f"
+            },
+            {
+              "title": "Slide Away",
+              "file": "https://audio.jukehost.co.uk/01a1c7d1-ea85-71a4-a7df-31e17af0057f"
+            },
+            {
+              "title": "Married With Children",
+              "file": "https://audio.jukehost.co.uk/01a1c7d1-e70c-704f-9a97-b94f6703433e"
+            },
+            {
+              "title": "Cloudburst (Bonus)",
+              "file": "https://audio.jukehost.co.uk/01a1c7d1-e969-71cf-b0fc-b40231e97a56"
+            },
+            {
+              "title": "Sad Song (Bonus)",
+              "file": "https://audio.jukehost.co.uk/01a1c7d1-e871-7116-b088-29ca24126ccc"
+            }
+          ],
+          "year": "1994",
+          "cover": "/img/uploads/2026-11-11-014155970-aq1fj.png"
+        },
+        {
+          "title": "(What's The Story) Morning Glory?",
+          "tracks": [
+            {
+              "title": "Hello",
+              "file": "https://audio.jukehost.co.uk/01a1c7d7-bc79-721a-a0fd-7eff4a66910c"
+            },
+            {
+              "title": "Roll With It",
+              "file": "https://audio.jukehost.co.uk/01a1c7d7-bd20-71a2-8b7b-6b246dbfe782"
+            },
+            {
+              "title": "Wonderwall",
+              "file": "https://audio.jukehost.co.uk/01a1c7d7-bd8e-7104-b310-65cfb4cc3bb8"
+            },
+            {
+              "title": "Don't Look Back In Anger",
+              "file": "https://audio.jukehost.co.uk/01a1c7d7-bdc4-73ce-a5a0-f8cd71f8a928"
+            },
+            {
+              "title": "Hey Now!",
+              "file": "https://audio.jukehost.co.uk/01a1c7d7-be67-7262-94b2-db27326b7905"
+            },
+            {
+              "title": "Untitled (1)",
+              "file": "https://audio.jukehost.co.uk/01a1c7d7-ba83-709f-994d-d30fadfab495"
+            },
+            {
+              "title": "Some Might Say",
+              "file": "https://audio.jukehost.co.uk/01a1c7d7-be48-710f-adf5-8a82e032d615"
+            },
+            {
+              "title": "Cast No Shadow",
+              "file": "https://audio.jukehost.co.uk/01a1c7d7-bdaf-70cc-a4a9-2cb59c736379"
+            },
+            {
+              "title": "She's Electric",
+              "file": "https://audio.jukehost.co.uk/01a1c7d7-bd19-71dd-9d30-5b088eb8bac5"
+            },
+            {
+              "title": "Morning Glory",
+              "file": "https://audio.jukehost.co.uk/01a1c7d7-bdf1-724d-8608-c45db422288a"
+            },
+            {
+              "title": "Untitled (2)",
+              "file": "https://audio.jukehost.co.uk/01a1c7d7-ba33-7127-8ad6-9166122f6e4b"
+            },
+            {
+              "title": "Champagne Supernova",
+              "file": "https://audio.jukehost.co.uk/01a1c7d7-bfba-729d-b6be-4a9991d2df5a"
+            }
+          ],
+          "year": "1995",
+          "cover": "/img/uploads/2026-11-11-014225842-h7t8b.png"
+        },
+        {
+          "title": "Be Here Now",
+          "year": "1997",
+          "cover": "/img/uploads/beherenowcover-nkqha.jpg",
+          "tracks": [
+            {
+              "title": "D'You Know What I Mean?",
+              "file": "https://audio.jukehost.co.uk/01a1c2e2-04b2-7211-bf39-45bf7327e841"
+            },
+            {
+              "title": "My Big Mouth",
+              "file": "https://audio.jukehost.co.uk/01a1c2e2-027a-7136-95b9-209d053d17b2"
+            },
+            {
+              "title": "Magic Pie",
+              "file": "https://audio.jukehost.co.uk/01a1c2e2-040b-725b-9040-05d2f052a806"
+            },
+            {
+              "title": "Stand By Me",
+              "file": "https://audio.jukehost.co.uk/01a1c2e2-02fc-7098-88dd-47d143c1f52d"
+            },
+            {
+              "title": "I Hope, I Think, I Know",
+              "file": "https://audio.jukehost.co.uk/01a1c2e2-0223-7000-9cbe-d13c99db8885"
+            },
+            {
+              "title": "The Girl In The Dirty Shirt",
+              "file": "https://audio.jukehost.co.uk/01a1c2e2-02c7-7137-a7b4-4f2d49936088"
+            },
+            {
+              "title": "Fade In-Out",
+              "file": "https://audio.jukehost.co.uk/01a1c2e2-038c-7246-8030-e277ecd391bd"
+            },
+            {
+              "title": "Don't Go Away",
+              "file": "https://audio.jukehost.co.uk/01a1c1bd-3b94-7087-b234-31a894dde816"
+            },
+            {
+              "title": "Be Here Now",
+              "file": "https://audio.jukehost.co.uk/01a1c1bd-3bd4-72e2-9c88-5d4db9467c72"
+            },
+            {
+              "title": "All Around The World",
+              "file": "https://audio.jukehost.co.uk/01a1c1bd-3de7-7103-8096-6e446f33620b"
+            },
+            {
+              "title": "It's Getting Better (Man!!)",
+              "file": "https://audio.jukehost.co.uk/01a1c2e2-03c0-733f-be4a-e68e9a861187"
+            }
+          ]
+        },
+        {
+          "title": "Oasis Demo Recordings",
+          "tracks": [
+            {
+              "title": "See The Sun (DEMO)",
+              "file": "https://audio.jukehost.co.uk/01a1cbf1-94a2-723c-a45b-ef4ef7565048"
+            }
+          ],
+          "year": "1990s",
+          "cover": "/img/uploads/tmno1pk8gfz71-nq2xv.png"
+        },
+        {
+          "title": "The Masterplan",
+          "tracks": [
+            {
+              "title": "Acquiesce",
+              "file": "https://audio.jukehost.co.uk/01a1cbf1-0ea0-72e1-b44e-bc04372b8982"
+            },
+            {
+              "title": "Underneath The Sky",
+              "file": "https://audio.jukehost.co.uk/01a1cbf1-0ebd-72fb-9ca1-85aedf6e490d"
+            },
+            {
+              "title": "Talk Tonight",
+              "file": "https://audio.jukehost.co.uk/01a1cbf1-0fe7-7209-91ca-21a37fd0f18d"
+            },
+            {
+              "title": "Going Nowhere",
+              "file": "https://audio.jukehost.co.uk/01a1cbf1-105e-71c1-8d91-2bad7ef372e5"
+            },
+            {
+              "title": "Fade Away",
+              "file": "https://audio.jukehost.co.uk/01a1cbf1-0e0e-7239-a5ae-1bda54a47ef0"
+            },
+            {
+              "title": "The Swamp Song",
+              "file": "https://audio.jukehost.co.uk/01a1cbf1-0f95-73a2-bf92-8cd09b171671"
+            },
+            {
+              "title": "I Am The Walrus (Live Glasgow Cathouse June '94)",
+              "file": "https://audio.jukehost.co.uk/01a1cbf1-17ad-72a3-b287-cf0503b95e00"
+            },
+            {
+              "title": "Listen Up",
+              "file": "https://audio.jukehost.co.uk/01a1cbf1-10d7-7004-8255-431833c48e4b"
+            },
+            {
+              "title": "Rockin' Chair",
+              "file": "https://audio.jukehost.co.uk/01a1cbf1-1014-732f-ba9d-64eaad39a74b"
+            },
+            {
+              "title": "Half The World Away",
+              "file": "https://audio.jukehost.co.uk/01a1cbf1-0e22-71d2-89e0-3701f52b6fcd"
+            },
+            {
+              "title": "(It's Good) To Be Free",
+              "file": "https://audio.jukehost.co.uk/01a1cc0f-dfcb-71cc-aa6b-30be2ce28de4"
+            },
+            {
+              "title": "Stay Young",
+              "file": "https://audio.jukehost.co.uk/01a1cbf1-1115-72ae-a6dd-47807bcf4102"
+            },
+            {
+              "title": "Headshrinker",
+              "file": "https://audio.jukehost.co.uk/01a1cbf1-1042-710b-8e02-5878ab6cbf6a"
+            },
+            {
+              "title": "The Masterplan",
+              "file": "https://audio.jukehost.co.uk/01a1cbf1-113b-712c-abb0-3a070a9d0785"
+            }
+          ],
+          "year": "1998",
+          "cover": "/img/uploads/2026-11-11-211000681-v1mo2.png"
+        }
+      ]
+    },
+    {
+      "name": "Radiohead",
+      "albums": [
+        {
+          "title": "The Bends",
+          "tracks": [
+            {
+              "title": "Planet Telex",
+              "file": "https://audio.jukehost.co.uk/01a1cc0d-3c45-7171-bd16-ab20a3d783ee"
+            },
+            {
+              "title": "The Bends",
+              "file": "https://audio.jukehost.co.uk/01a1cbea-aa09-7003-9e25-a760728a226c"
+            },
+            {
+              "title": "High and Dry",
+              "file": "https://audio.jukehost.co.uk/01a1cbea-aa43-739f-b2f9-968399eee8eb"
+            },
+            {
+              "title": "Fake Plastic Trees",
+              "file": "https://audio.jukehost.co.uk/01a1cbea-a988-73ee-b666-06ac8743f513"
+            },
+            {
+              "title": "Bones",
+              "file": "https://audio.jukehost.co.uk/01a1cbea-a90e-7210-9ba7-108ec6144bab"
+            },
+            {
+              "title": "(Nice Dream)",
+              "file": "https://audio.jukehost.co.uk/01a1cbea-a9d6-71ed-b42b-6158d9175815"
+            },
+            {
+              "title": "Just",
+              "file": "https://audio.jukehost.co.uk/01a1cc0d-5f21-70f3-a37a-81e6cb4842c8"
+            },
+            {
+              "title": "My Iron Lung",
+              "file": "https://audio.jukehost.co.uk/01a1cbea-aa65-7178-9bd1-bdaf8d1cb13b"
+            },
+            {
+              "title": "Black Star",
+              "file": "https://audio.jukehost.co.uk/01a1cbea-a88d-7100-a17e-075d6316a380"
+            },
+            {
+              "title": "Bullet Proof... I Wish I Was",
+              "file": "https://audio.jukehost.co.uk/01a1cbea-a931-70bf-929a-590f36dbeb08"
+            },
+            {
+              "title": "Sulk",
+              "file": "https://audio.jukehost.co.uk/01a1cbea-a9ae-728e-8ee7-ce230999bda5"
+            },
+            {
+              "title": "Street Spirit (Fade Out)",
+              "file": "https://audio.jukehost.co.uk/01a1cbea-aa43-716a-9abf-d8d2b2510d95"
+            }
+          ],
+          "year": "1995",
+          "cover": "/img/uploads/2026-11-11-205446893-6uorj.png"
+        },
+        {
+          "title": "OK Computer",
+          "tracks": [
+            {
+              "title": "Airbag",
+              "file": "https://audio.jukehost.co.uk/01a1cbf0-4e82-7039-9199-496d5bc2c342"
+            },
+            {
+              "title": "Paranoid Android",
+              "file": "https://audio.jukehost.co.uk/01a1cbf0-4fee-7040-95bb-5dc4a69750ca"
+            },
+            {
+              "title": "Subterranean Homesick Alien",
+              "file": "https://audio.jukehost.co.uk/01a1cbf0-4e12-70b6-ac2c-f05118a23eb4"
+            },
+            {
+              "title": "Exit Music (For A Film)",
+              "file": "https://audio.jukehost.co.uk/01a1cbf0-4c0f-7057-9495-27c4c9da8c49"
+            },
+            {
+              "title": "Let Down",
+              "file": "https://audio.jukehost.co.uk/01a1cbf0-4cb2-7239-9eb7-37ee3f18e977"
+            },
+            {
+              "title": "Karma Police",
+              "file": "https://audio.jukehost.co.uk/01a1cbf0-4d49-7292-9bc5-71472a85c277"
+            },
+            {
+              "title": "Fitter Happier",
+              "file": "https://audio.jukehost.co.uk/01a1cbf0-4b10-7150-a9c9-5a04706207b5"
+            },
+            {
+              "title": "Electioneering",
+              "file": "https://audio.jukehost.co.uk/01a1cbf0-4d17-708d-a440-62ca5e89a032"
+            },
+            {
+              "title": "Climbing Up The Walls",
+              "file": "https://audio.jukehost.co.uk/01a1cbf0-4df5-7222-9ef2-ec87880d1da2"
+            },
+            {
+              "title": "No Surprises",
+              "file": "https://audio.jukehost.co.uk/01a1cbf0-4d34-700b-90f2-731e7df5337b"
+            },
+            {
+              "title": "Lucky",
+              "file": "https://audio.jukehost.co.uk/01a1cbf0-4c33-724e-a597-fae70e253c55"
+            },
+            {
+              "title": "The Tourist",
+              "file": "https://audio.jukehost.co.uk/01a1cbf0-4eaa-71a2-8e06-5a36bd28b9bf"
+            }
+          ],
+          "year": "1997",
+          "cover": "/img/uploads/2026-11-11-205504703-monle.png"
+        }
+      ],
+      "image": "/img/uploads/2026-11-11-205901858-gusk2.png"
+    },
+    {
+      "name": "Depeche Mode",
+      "albums": [
+        {
+          "title": "Music For The Masses",
+          "tracks": [
+            {
+              "title": "Never Let Me Down Again",
+              "file": "https://audio.jukehost.co.uk/01a1cbf1-7b49-714f-9dd9-1667c1df8a18"
+            }
+          ],
+          "year": "1988",
+          "cover": "/img/uploads/2026-11-11-205030209-i7rsf.png"
+        }
+      ],
+      "image": "/img/uploads/2026-11-11-205059135-t2yuf.png"
+    },
+    {
+      "name": "Yung Lean",
+      "albums": [
+        {
+          "title": "Unknown Memory",
+          "tracks": [
+            {
+              "title": "Blommor (Intro)",
+              "file": "https://audio.jukehost.co.uk/01a1cbeb-ac12-71a7-a32f-fa3b60cb004c"
+            },
+            {
+              "title": "Blinded",
+              "file": "https://audio.jukehost.co.uk/01a1cbee-1aa7-708d-8a29-0183398ab268"
+            },
+            {
+              "title": "Sunrise Angel",
+              "file": "https://audio.jukehost.co.uk/01a1cbeb-ad3a-73fd-86df-ca4d66d41508"
+            },
+            {
+              "title": "Yoshi City",
+              "file": "https://audio.jukehost.co.uk/01a1cbeb-ae11-71b5-9a68-71e85a5a4aa3"
+            },
+            {
+              "title": "Ice Cold Smoke",
+              "file": "https://audio.jukehost.co.uk/01a1cbeb-ac2e-70e3-b4c8-7dff834b8373"
+            },
+            {
+              "title": "Dog Walk (Intermission)",
+              "file": "https://audio.jukehost.co.uk/01a1cbeb-abc6-7306-b5a7-d2f35794af52"
+            },
+            {
+              "title": "Don't Go",
+              "file": "https://audio.jukehost.co.uk/01a1cbeb-ae1c-717d-93aa-6ee06cc71696"
+            },
+            {
+              "title": "Ghosttown",
+              "file": "https://audio.jukehost.co.uk/01a1cbeb-af6c-7161-8b39-7d79d78edc5f"
+            },
+            {
+              "title": "Monster",
+              "file": "https://audio.jukehost.co.uk/01a1cbeb-acc4-722b-a54d-7296c6c160ac"
+            },
+            {
+              "title": "Volt",
+              "file": "https://audio.jukehost.co.uk/01a1cbeb-ad90-72b3-a553-ebb984b12702"
+            },
+            {
+              "title": "Leanworld",
+              "file": "https://audio.jukehost.co.uk/01a1cbeb-ae70-7022-96ec-ee897b034fcb"
+            },
+            {
+              "title": "Sandman",
+              "file": "https://audio.jukehost.co.uk/01a1cbeb-ad70-71fa-bfb8-f108a3dd77e2"
+            }
+          ],
+          "year": "2014",
+          "cover": "/img/uploads/2026-11-11-210230861-50ubz.png"
+        }
+      ],
+      "image": "/img/uploads/2026-11-11-205933487-4wfxm.png"
+    },
+    {
+      "name": "Pulp",
+      "albums": [
+        {
+          "title": "Different Class",
+          "tracks": [
+            {
+              "title": "Mis-Shapes",
+              "file": "https://audio.jukehost.co.uk/01a1cbef-7d5b-70ff-b390-efc2eb0dd188"
+            },
+            {
+              "title": "Pencil Skirt",
+              "file": "https://audio.jukehost.co.uk/01a1cbef-7cf8-7388-a451-e4b8525e43c4"
+            },
+            {
+              "title": "Common People",
+              "file": "https://audio.jukehost.co.uk/01a1cbef-7efb-7277-bc09-97b769956c94"
+            },
+            {
+              "title": "I Spy",
+              "file": "https://audio.jukehost.co.uk/01a1cbef-7ed8-7364-8995-48221926e645"
+            },
+            {
+              "title": "Disco 2000",
+              "file": "https://audio.jukehost.co.uk/01a1cc12-b12c-710f-8d3a-9db16ab00dd2"
+            },
+            {
+              "title": "Live Bed Show (Live)",
+              "file": "https://audio.jukehost.co.uk/01a1cbef-7cc4-722c-b0eb-824068948e51"
+            },
+            {
+              "title": "Something Changed",
+              "file": "https://audio.jukehost.co.uk/01a1cbef-7d01-725e-b057-7e13f8f3e68b"
+            },
+            {
+              "title": "Sorted For E's & Wizz",
+              "file": "https://audio.jukehost.co.uk/01a1cbef-7d04-717e-88dd-d3c65576afb8"
+            },
+            {
+              "title": "F.E.E.L.I.N.G.C.A.L.L.E.D.L.O.V.E.",
+              "file": "https://audio.jukehost.co.uk/01a1cbef-7da6-7245-8144-0c2fac44c753"
+            },
+            {
+              "title": "Underwear",
+              "file": "https://audio.jukehost.co.uk/01a1cc02-7695-7309-a46d-ecf24e3079e9"
+            },
+            {
+              "title": "Monday Morning",
+              "file": "https://audio.jukehost.co.uk/01a1cbef-7d7f-70fa-b4ca-a6ffb0ce34e1"
+            },
+            {
+              "title": "Bar Italia",
+              "file": "https://audio.jukehost.co.uk/01a1cbef-7d34-7393-8ef9-7b2282ab3296"
+            }
+          ],
+          "year": "1995",
+          "cover": "/img/uploads/2026-11-11-210558777-7va8f.png"
+        }
+      ],
+      "image": "/img/uploads/2026-11-11-210359404-nw1mi.png"
+    }
+  ]
+}

@@ -90,6 +90,44 @@
     document.body.append(s);
   };
 
+
+  /* ——— 6. кнопки окон и перетаскивание (2.6.2) ———
+     Три кнопки в углу окна — псевдоэлемент :after (84×22 px, right 10, top 8), поэтому ловим клик по координатам.
+     «–» сворачивает окно до заголовка, «□» подпрыгивает с блёстками, «×» «закрывает» и тут же возвращает окно с шуточным тостом.
+     Заголовок можно тащить мышью: окно пружинит обратно на место. */
+  const WIN = ".sec>.wrap,.hero>.wrap,.win";
+  const toast = (txt) => {
+    let t = document.querySelector(".nl-toast"); if (!t) { t = document.createElement("div"); t.className = "nl-toast"; document.body.append(t); }
+    t.textContent = txt; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200);
+  };
+  const burstAt = (x, y) => { if (!fxOn()) return; for (let i = 0; i < 9; i++) { const s = document.createElement("i"); s.className = "aero-spark"; s.style.cssText = `left:${x}px;top:${y}px;--s:${(8 + Math.random() * 12).toFixed(0)}px;--dx:${(Math.random() * 120 - 60).toFixed(0)}px;--dy:${(-30 + Math.random() * 80).toFixed(0)}px;--h:${[190, 315, 265][i % 3]}`; s.addEventListener("animationend", () => s.remove(), { once: true }); document.body.append(s); } };
+  const CLOSE_MSG = ["Это окно нельзя закрыть :3", "Не-а. Оно прикручено.", "Ошибка 0x000: закрывалка не найдена", "Закрыть? А чаю не хочешь?"];
+  let closeN = 0;
+  const hit = (w, e) => { const r = w.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, rx = r.width - 10 - 84; return y >= 6 && y <= 32 && x >= rx - 2 && x <= r.width - 6 ? Math.floor((x - rx) / 28) : -1; };
+  document.addEventListener("click", (e) => {
+    const w = e.target.closest && e.target.closest(WIN); if (!w || e.target !== w && !e.target.classList.contains("eyebrow")) return;
+    const b = hit(w, e); if (b < 0) return;
+    if (b === 0) {
+      if (w.classList.contains("nl-min")) { w.style.height = w._h + "px"; setTimeout(() => { w.classList.remove("nl-min"); w.style.height = ""; }, 350); }
+      else { w._h = w.offsetHeight; w.style.height = w._h + "px"; void w.offsetHeight; w.classList.add("nl-min"); w.style.height = "40px"; }
+    } else if (b === 1) { w.classList.remove("nl-pop"); void w.offsetWidth; w.classList.add("nl-pop"); const r = w.getBoundingClientRect(); burstAt(r.left + r.width - 50, r.top + 20); }
+    else { w.classList.add("nl-bye"); setTimeout(() => { w.classList.remove("nl-bye"); w.classList.add("nl-pop"); toast(CLOSE_MSG[closeN++ % CLOSE_MSG.length]); }, 700); }
+  });
+  document.addEventListener("pointermove", (e) => {   // курсор-«рука» только над кнопками
+    if (e.pointerType !== "mouse") return;
+    const w = e.target.closest && e.target.closest(WIN); if (w && (e.target === w || e.target.classList.contains("eyebrow"))) w.style.cursor = hit(w, e) >= 0 ? "pointer" : ""; 
+  }, { passive: true });
+  let drag = null;
+  document.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0 || !fxOn() || innerWidth < 900) return;
+    const w = e.target.closest && e.target.closest(WIN); if (!w || (e.target !== w && !e.target.classList.contains("eyebrow"))) return;
+    const r = w.getBoundingClientRect(); if (e.clientY - r.top > 38 || hit(w, e) >= 0) return;
+    drag = { w, x: e.clientX, y: e.clientY }; w.classList.add("nl-dragging"); e.preventDefault();
+  });
+  document.addEventListener("pointermove", (e) => { if (drag) drag.w.style.translate = `${e.clientX - drag.x}px ${e.clientY - drag.y}px`; });
+  const drop = () => { if (!drag) return; const w = drag.w; drag = null; w.classList.remove("nl-dragging"); w.style.translate = "0px 0px"; setTimeout(() => { if (!w.classList.contains("nl-dragging")) w.style.translate = ""; }, 700); };
+  document.addEventListener("pointerup", drop); document.addEventListener("pointercancel", drop);
+
   /* страница могла перерисоваться: сбросить текущую карточку */
   NL.onPage(() => { cur = null; });
 })();

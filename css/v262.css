@@ -1,0 +1,222 @@
+/* =====================================================================
+   northling 2.6.2 — СКИНЫ и «окна как в Windows», но скевоморфнее
+   ---------------------------------------------------------------------
+   html[data-skin="classic" | "aero" | "fluent"]  (меняется в настройках, хранится в localStorage northling-skin)
+     classic — фиолетовый Aero × Y2K, как было
+     aero    — настоящий Frutiger Aero: небо, трава, стеклянные голубые окна, зелёные акценты
+     fluent  — современный ремикс: матовое акриловое стекло, плоские заголовки, индиго + бирюза
+   Подключается после v261.css.
+   ===================================================================== */
+
+/* ═══ ОБЩЕЕ: окна ═══ */
+/* диагональные блики Aero Glass поверх стекла + мягкое «вдавленное» дно */
+.sec>.wrap,.hero>.wrap,.win{
+  background:
+    linear-gradient(112deg,rgba(255,255,255,.2) 0 22%,transparent 22.3% 46%,rgba(255,255,255,.08) 46.3% 58%,transparent 58.3%),
+    linear-gradient(180deg,var(--g-top) 0,var(--g-mid) 120px,var(--g-low) 100%),var(--win);
+  transition:box-shadow .35s var(--ease,ease),translate .6s cubic-bezier(.34,1.56,.64,1),height .35s var(--ease,ease),opacity .3s,scale .3s}
+.sec>.wrap:before,.hero>.wrap:before,.win:before{height:40px}
+/* бегущий блик по заголовку при наведении на окно */
+.sec>.wrap:hover:before,.hero>.wrap:hover:before,.win:hover:before{background-size:100% 100%,100% 100%}
+.sec>.wrap .eyebrow,.hero>.wrap .eyebrow,.win>.eyebrow{cursor:grab}
+.nl-dragging{cursor:grabbing!important;z-index:30!important;box-shadow:0 34px 80px var(--shadow),0 0 0 2px rgba(255,255,255,.35)!important;transition:box-shadow .2s!important;scale:1.012}
+.nl-dragging .eyebrow{cursor:grabbing}
+.nl-min{overflow:hidden!important;padding-bottom:0!important}
+.nl-min>*:not(.eyebrow){opacity:0;pointer-events:none}
+.nl-bye{scale:.82;opacity:0;pointer-events:none}
+.nl-pop{animation:nl-pop .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes nl-pop{0%{scale:.96}45%{scale:1.025}100%{scale:1}}
+html.no-anim .sec>.wrap,html.no-anim .hero>.wrap,html.no-anim .win{transition:none}
+html.no-anim .nl-pop{animation:none}
+
+/* тост «окно нельзя закрыть» */
+.nl-toast{position:fixed;left:50%;bottom:86px;z-index:200;translate:-50% 20px;opacity:0;padding:10px 18px;border-radius:99px;font:800 14px var(--body);color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.08) 50%,rgba(20,0,80,.3) 51%),rgba(70,40,170,.88);border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 10px 30px rgba(10,0,60,.5),inset 0 1px 0 rgba(255,255,255,.8);transition:.35s cubic-bezier(.34,1.56,.64,1);pointer-events:none;text-shadow:0 1px 2px rgba(20,0,80,.6)}
+.nl-toast.show{translate:-50% 0;opacity:1}
+
+/* ═══ iPod: лавандовый экран ═══ */
+.ipod{--lcd-a:#efe8ff;--lcd-b:#cdbff6;--lcd-ink:#2a1d6e;--lcd-sel:#5a35d8;--lcd-selink:#fff}
+.ipod-head{border-bottom-color:rgba(42,29,110,.3);background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.25))}
+.ipod-hint{border-top-color:rgba(42,29,110,.28)}
+.np-art{border-color:rgba(42,29,110,.45)}
+.ipod-lcd{box-shadow:inset 0 0 18px rgba(110,70,230,.28),inset 0 1px 0 rgba(255,255,255,.8)}
+.ipod-lcd:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:linear-gradient(158deg,rgba(255,255,255,.55) 0,rgba(255,255,255,.12) 34%,transparent 34.4%),repeating-linear-gradient(0deg,rgba(90,53,216,.045) 0 1px,transparent 1px 3px)}
+.irow.sel{background:linear-gradient(180deg,#8a63ff,var(--lcd-sel))}
+
+/* ═══════════════════════════════════════════════════════════
+   СКИН: FRUTIGER AERO
+   ═══════════════════════════════════════════════════════════ */
+html[data-skin="aero"][data-theme]{
+  --orb-a:#8be8ff;--orb-b:#1577c9;--orb-glow:#a6ffbf;
+  --amb1:rgba(120,230,255,.3);--amb2:rgba(130,255,170,.3);--amb3:rgba(255,255,255,.4);
+  --accent:#1583d6;--accent2:#2fbf55;--blue:#1583d6;
+  --tb1:#9fe9ff;--tb2:#1b86d6;
+  --display:'Unbounded','Nunito','Segoe UI',sans-serif}
+html[data-skin="aero"][data-theme="light"]{
+  --text:#08365c;--muted:#2f6a96;--soft:#0f4a7a;
+  --line:rgba(255,255,255,.95);--line2:rgba(255,255,255,.9);
+  --g-top:rgba(255,255,255,.88);--g-mid:rgba(255,255,255,.4);--g-low:rgba(185,235,255,.3);--g-end:rgba(255,255,255,.55);
+  --win:rgba(205,240,255,.34);--shadow:rgba(0,70,130,.32);--ts:0 1px 0 rgba(255,255,255,.9)}
+html[data-skin="aero"][data-theme="dark"]{
+  --text:#f4fbff;--muted:#cde9ff;--soft:#e8f6ff;
+  --line:rgba(255,255,255,.35);--line2:rgba(255,255,255,.6);
+  --g-top:rgba(255,255,255,.4);--g-mid:rgba(255,255,255,.1);--g-low:rgba(60,170,255,.14);--g-end:rgba(255,255,255,.16);
+  --win:rgba(8,48,104,.5);--shadow:rgba(0,20,60,.55);--ts:0 1px 2px rgba(0,30,80,.7)}
+/* небо и трава (фото-обои), на тёмной теме — «сумерки» */
+html[data-skin="aero"] body .bg{
+  background:url("../img/skins/aero-bg.jpg") center bottom/cover no-repeat fixed!important}
+html[data-skin="aero"][data-theme="dark"] body .bg{
+  background:linear-gradient(180deg,rgba(4,16,60,.74),rgba(10,50,110,.5) 55%,rgba(2,24,40,.62)),url("../img/skins/aero-bg.jpg") center bottom/cover no-repeat fixed!important}
+html[data-skin="aero"] body .bg:before,html[data-skin="aero"] body .bg:after,html[data-skin="aero"] body .bg i{display:none!important}
+/* движущееся солнце-блик над горизонтом */
+html[data-skin="aero"] body .bg{overflow:hidden}
+html[data-skin="aero"] .aero-bubbles i{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 6%,rgba(255,255,255,.3) 12%,rgba(160,225,255,.1) 55%,rgba(255,255,255,.55) 70%,rgba(255,255,255,.12) 73%,transparent 75%);box-shadow:inset 0 0 14px rgba(255,255,255,.4)}
+html[data-skin="aero"] .amb i:nth-child(2){background:radial-gradient(circle,var(--amb2),transparent 64%)}
+/* окна: голубое стекло, зелёная «кнопка закрытия» не нужна — красная как в Vista */
+html[data-skin="aero"] .sec>.wrap,html[data-skin="aero"] .hero>.wrap,html[data-skin="aero"] .win{
+  border-color:rgba(255,255,255,.85);border-radius:12px 12px 8px 8px;
+  -webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
+  box-shadow:0 20px 50px var(--shadow),0 0 0 1px rgba(10,90,160,.35),inset 0 1px 0 #fff,inset 0 0 0 2px rgba(255,255,255,.3),inset 0 -22px 30px rgba(120,210,255,.12)}
+html[data-skin="aero"] .sec>.wrap:before,html[data-skin="aero"] .hero>.wrap:before,html[data-skin="aero"] .win:before{
+  background:linear-gradient(180deg,rgba(255,255,255,.85) 0,rgba(255,255,255,.28) 49%,rgba(0,60,120,.12) 50%,transparent 100%),
+    linear-gradient(112deg,transparent 0 38%,rgba(255,255,255,.45) 38.2% 52%,transparent 52.2%),linear-gradient(90deg,var(--tb1),var(--tb2))}
+html[data-skin="aero"] .eyebrow{color:#06304f;text-shadow:0 0 10px rgba(255,255,255,.9),0 1px 0 rgba(255,255,255,.8)}
+html[data-skin="aero"][data-theme="dark"] .eyebrow{color:#fff;text-shadow:0 1px 3px rgba(0,30,90,.85)}
+html[data-skin="aero"] .eyebrow:before{color:#fff;text-shadow:0 0 8px #7dffa8,0 0 2px #fff}
+/* заголовки: хромовые голубые вместо лилового */
+html[data-skin="aero"][data-theme] .hero h1{
+  background:linear-gradient(180deg,#fff 0,#e6f7ff 42%,#5ec6ff 58%,#c8ffe0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(0,70,140,.5)) drop-shadow(0 0 22px rgba(120,220,255,.6))}
+html[data-skin="aero"][data-theme="light"] .hero h1{
+  background:linear-gradient(180deg,#0b6bb8,#25a2e8 48%,#2fc25b);-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 2px 0 rgba(255,255,255,.95)) drop-shadow(0 8px 18px rgba(0,110,190,.3))}
+/* плитки: голубые с зелёным свечением */
+html[data-skin="aero"][data-theme] .card,html[data-skin="aero"][data-theme] .concert-card,html[data-skin="aero"][data-theme] .bside-card{
+  --tile:radial-gradient(circle at 100% 0,rgba(120,255,170,.3),transparent 55%)}
+html[data-skin="aero"][data-theme] .card:nth-child(2n){--tile:radial-gradient(circle at 100% 0,rgba(110,215,255,.34),transparent 55%)}
+html[data-skin="aero"][data-theme] .card:nth-child(3n){--tile:radial-gradient(circle at 100% 0,rgba(255,255,255,.5),transparent 55%)}
+/* таскбар = Windows 7: стеклянная панель с зелёным блеском снизу */
+html[data-skin="aero"] .taskbar,html[data-skin="aero"] .dock,html[data-skin="aero"] .pill{box-shadow:0 -8px 30px rgba(0,60,120,.45),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -10px 18px rgba(110,230,255,.18)}
+html[data-skin="aero"] .frame{border-color:#fff}
+html[data-skin="aero"] .tag,html[data-skin="aero"] .status{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(120,220,255,.3));color:#0a4a78;border-color:rgba(255,255,255,.9)}
+html[data-skin="aero"] .aero-spark{filter:hue-rotate(-60deg)}
+/* трава внизу: плавный зелёный свет снизу страницы */
+html[data-skin="aero"] body:after{content:"";position:fixed;left:0;right:0;bottom:0;height:22vh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(60,190,70,.25))}
+
+/* ═══════════════════════════════════════════════════════════
+   СКИН: FLUENT
+   ═══════════════════════════════════════════════════════════ */
+html[data-skin="fluent"][data-theme]{
+  --orb-a:#9aa8ff;--orb-b:#4c5bd4;--orb-glow:#7fe6d2;
+  --amb1:rgba(122,140,255,.16);--amb2:rgba(80,210,190,.14);--amb3:rgba(150,160,255,.12);
+  --accent:#8f9dff;--accent2:#5fd8c4;--blue:#6a7bff;
+  --tb1:rgba(255,255,255,.07);--tb2:rgba(255,255,255,.03);--r:12px;--ease:cubic-bezier(.2,.8,.2,1)}
+html[data-skin="fluent"][data-theme="dark"]{
+  --bg:#0e1017;--bg2:#161926;--text:#f1f3fa;--muted:#aab0c6;--soft:#d7dbea;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+  --g-top:rgba(255,255,255,.09);--g-mid:rgba(255,255,255,.04);--g-low:rgba(255,255,255,.025);--g-end:rgba(255,255,255,.05);
+  --win:rgba(30,33,48,.72);--shadow:rgba(0,0,0,.5);--ts:none}
+html[data-skin="fluent"][data-theme="light"]{
+  --bg:#eceef6;--bg2:#e2e5f2;--text:#171a2b;--muted:#586079;--soft:#2a3050;
+  --accent:#4a5ad8;--accent2:#1fae98;
+  --line:rgba(20,25,60,.08);--line2:rgba(20,25,60,.16);
+  --g-top:rgba(255,255,255,.9);--g-mid:rgba(255,255,255,.7);--g-low:rgba(255,255,255,.6);--g-end:rgba(255,255,255,.75);
+  --win:rgba(255,255,255,.66);--shadow:rgba(40,50,110,.2);--ts:none;--tb1:rgba(20,25,60,.05);--tb2:rgba(20,25,60,.02)}
+html[data-skin="fluent"] body .bg{background:
+  radial-gradient(ellipse 60% 50% at 12% 8%,rgba(110,125,255,.28),transparent 70%),
+  radial-gradient(ellipse 55% 45% at 92% 30%,rgba(60,210,190,.2),transparent 70%),
+  radial-gradient(ellipse 70% 50% at 50% 110%,rgba(140,110,255,.22),transparent 70%),
+  linear-gradient(180deg,var(--bg2),var(--bg))!important}
+html[data-skin="fluent"][data-theme="light"] body .bg{background:
+  radial-gradient(ellipse 60% 50% at 12% 8%,rgba(130,145,255,.3),transparent 70%),
+  radial-gradient(ellipse 55% 45% at 92% 30%,rgba(90,225,205,.26),transparent 70%),
+  radial-gradient(ellipse 70% 50% at 50% 110%,rgba(170,150,255,.28),transparent 70%),
+  linear-gradient(180deg,var(--bg2),var(--bg))!important}
+html[data-skin="fluent"] body .bg:before,html[data-skin="fluent"] body .bg:after,html[data-skin="fluent"] body .bg i,
+html[data-skin="fluent"] .aero-bubbles,html[data-skin="fluent"] .aero-spark{display:none!important}
+html[data-skin="fluent"] .amb i{filter:blur(30px)}
+/* окна: матовый акрил, тонкая рамка, плоский заголовок */
+html[data-skin="fluent"] .sec>.wrap,html[data-skin="fluent"] .hero>.wrap,html[data-skin="fluent"] .win{
+  border-radius:12px;border:1px solid var(--line2);
+  background:linear-gradient(180deg,var(--g-top) 0,var(--g-mid) 80px,var(--g-low) 100%),var(--win);
+  -webkit-backdrop-filter:blur(30px) saturate(1.4);backdrop-filter:blur(30px) saturate(1.4);
+  box-shadow:0 14px 40px var(--shadow),0 1px 0 rgba(255,255,255,.07) inset}
+html[data-skin="fluent"] .sec>.wrap:before,html[data-skin="fluent"] .hero>.wrap:before,html[data-skin="fluent"] .win:before{
+  height:36px;border-radius:12px 12px 0 0;background:linear-gradient(180deg,var(--tb1),var(--tb2));border-bottom:1px solid var(--line);box-shadow:none}
+html[data-skin="fluent"] .eyebrow{color:var(--soft);text-shadow:none;font-weight:700;letter-spacing:.02em;height:36px!important}
+html[data-skin="fluent"] .eyebrow:before{color:var(--accent)!important;text-shadow:none!important;content:"◆"!important;font-size:9px!important}
+/* кнопки окна плоские, Fluent-глифы */
+html[data-skin="fluent"] .sec>.wrap:after,html[data-skin="fluent"] .hero>.wrap:after,html[data-skin="fluent"] .win:after{
+  top:6px;right:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='22' viewBox='0 0 84 22' fill='none' stroke='%23aab0c6' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M9 11h10'/%3E%3Crect x='37.5' y='6.5' width='9' height='9' rx='1.5'/%3E%3Cpath d='M65 6l10 10M75 6L65 16'/%3E%3C/svg%3E") no-repeat;filter:none;opacity:.85}
+/* заголовки: гладкий градиент без тяжёлых теней */
+html[data-skin="fluent"][data-theme] .hero h1{background:linear-gradient(120deg,#fff,#b9c2ff 55%,#8fe9d8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:none}
+html[data-skin="fluent"][data-theme="light"] .hero h1{background:linear-gradient(120deg,#2a3290,#5361e6 55%,#16a58f);-webkit-background-clip:text;background-clip:text}
+html[data-skin="fluent"] .hero-visual .frame{-webkit-box-reflect:none}
+html[data-skin="fluent"] .section-head h2:after{background:linear-gradient(90deg,var(--accent),var(--accent2) 60%,transparent)}
+/* плитки: плоские, с подсветкой под курсором */
+html[data-skin="fluent"][data-theme] .card,html[data-skin="fluent"][data-theme] .concert-card,html[data-skin="fluent"][data-theme] .bside-card{
+  --tile:radial-gradient(circle at var(--gx,50%) var(--gy,0),rgba(143,157,255,.16),transparent 60%);border-radius:14px;border-color:var(--line2);
+  box-shadow:0 6px 20px var(--shadow)}
+html[data-skin="fluent"][data-theme] .card:nth-child(n){--tile:radial-gradient(circle at var(--gx,50%) var(--gy,0),rgba(143,157,255,.16),transparent 60%)}
+html[data-skin="fluent"] .card:hover,html[data-skin="fluent"] .concert-card:hover,html[data-skin="fluent"] .bside-card:hover{box-shadow:0 12px 30px var(--shadow),0 0 0 1px var(--accent)}
+html[data-skin="fluent"] .btn{border-radius:8px}
+
+/* ═══ окно настроек: переключатель скинов ═══ */
+.skin-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.skin-pick button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px 7px;border-radius:12px;cursor:pointer;font:800 12px var(--body);color:inherit;
+  border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.06));transition:transform .2s var(--ease,ease),box-shadow .2s}
+.skin-pick button:hover{transform:translateY(-2px)}
+.skin-pick button.on{border-color:#fff;box-shadow:0 0 0 2px var(--accent),0 6px 16px var(--shadow)}
+.skin-pick i{display:block;width:100%;height:34px;border-radius:7px;border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.skin-pick [data-value=classic] i{background:linear-gradient(180deg,#a487ff,#5b33d8 55%,#ff9fe5)}
+.skin-pick [data-value=aero] i{background:linear-gradient(180deg,#2d86e0,#8fe3ff 52%,#5fd45a 53%,#2f9f3a)}
+.skin-pick [data-value=fluent] i{background:linear-gradient(135deg,#1c2030,#4c5bd4 60%,#5fd8c4)}
+
+/* ═══ доводка скинов: надпись northling, заголовки, таскбар, лучи ═══ */
+/* — Aero — */
+html[data-skin="aero"][data-theme]{--outline:#0a4a86;--hot:#35c866}
+html[data-skin="aero"][data-theme] .home-wordmark{
+  background-image:linear-gradient(180deg,#fff 0,#e8fbff 28%,#6fd2ff 45%,#1677d0 50%,#33c9a0 60%,#b9ffd2 82%,#fff 100%);
+  filter:drop-shadow(2px 0 0 var(--outline)) drop-shadow(-2px 0 0 var(--outline)) drop-shadow(0 2px 0 var(--outline)) drop-shadow(0 -2px 0 var(--outline)) drop-shadow(0 6px 0 #1577c9) drop-shadow(0 14px 18px rgba(0,80,160,.5));
+  animation:wm-float 6s ease-in-out infinite}
+html[data-skin="aero"][data-theme] .pill{background:linear-gradient(180deg,rgba(255,255,255,.6) 0,rgba(255,255,255,.14) 48%,rgba(0,50,120,.3) 50%,rgba(30,150,235,.55) 100%),rgba(8,76,150,.82);
+  box-shadow:0 -10px 36px rgba(60,190,255,.35),0 -2px 0 rgba(150,235,255,.7),inset 0 1px 0 rgba(255,255,255,.85)}
+html[data-skin="aero"][data-theme] .win-hero{background-image:
+  radial-gradient(ellipse 60% 70% at 50% 50%,rgba(255,255,255,.7) 0,rgba(255,255,255,.28) 55%,transparent 100%),
+  repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.3) 0 2.2deg,transparent 2.2deg 8deg),
+  linear-gradient(180deg,var(--g-top) 0,var(--g-mid) 120px,var(--g-low) 100%)}
+html[data-skin="aero"][data-theme="dark"] .win-hero{background-image:
+  radial-gradient(ellipse 60% 70% at 50% 50%,rgba(20,110,210,.6) 0,rgba(20,110,210,.25) 55%,transparent 100%),
+  repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.14) 0 2.2deg,transparent 2.2deg 8deg),
+  linear-gradient(180deg,var(--g-top) 0,var(--g-mid) 120px,var(--g-low) 100%)}
+html[data-skin="aero"][data-theme="light"] .marquee{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(190,235,255,.5));color:#0a4a78}
+html[data-skin="aero"] .hero-core:before{color:#1583d6;text-shadow:0 0 10px rgba(255,255,255,.9)}
+html[data-skin="aero"] .home-welcome{box-shadow:0 0 0 2px rgba(120,235,160,.7),0 6px 18px var(--shadow),inset 0 1px 0 #fff}
+/* — Fluent — */
+html[data-skin="fluent"][data-theme]{--outline:transparent;--hot:transparent}
+html[data-skin="fluent"][data-theme] h2{-webkit-text-stroke:0;filter:none;color:var(--text);font-weight:800;letter-spacing:-.01em}
+html[data-skin="fluent"][data-theme] .home-wordmark{
+  background-image:linear-gradient(120deg,#fff 0,#c3cbff 45%,#8fe9d8 100%);filter:drop-shadow(0 10px 24px rgba(90,100,230,.35));animation:wm-float 7s ease-in-out infinite}
+html[data-skin="fluent"][data-theme="light"] .home-wordmark{background-image:linear-gradient(120deg,#232a8c,#5361e6 50%,#16a58f);filter:drop-shadow(0 10px 22px rgba(80,90,220,.25))}
+html[data-skin="fluent"][data-theme] .pill{background:rgba(20,22,34,.8);border-top:1px solid var(--line2);box-shadow:0 -8px 30px var(--shadow)}
+html[data-skin="fluent"][data-theme="light"] .pill{background:rgba(250,251,255,.86)}
+html[data-skin="fluent"][data-theme] .win-hero{background-image:
+  radial-gradient(ellipse 55% 70% at 50% 40%,rgba(120,135,255,.22) 0,transparent 100%),
+  linear-gradient(180deg,var(--g-top) 0,var(--g-mid) 100px,var(--g-low) 100%)}
+html[data-skin="fluent"] .hero-core:before{color:var(--accent);text-shadow:none}
+html[data-skin="fluent"] .home-welcome{border-color:var(--line2);box-shadow:0 6px 18px var(--shadow)}
+html[data-skin="fluent"] .marquee{transform:none;border:0;border-block:1px solid var(--line2);background:var(--win)}
+html[data-skin="fluent"] .sec>.wrap,html[data-skin="fluent"] .win{background-image:linear-gradient(180deg,var(--g-top) 0,var(--g-mid) 80px,var(--g-low) 100%)}
+
+/* ═══ контраст ═══ */
+html[data-skin="aero"][data-theme="dark"]{--accent:#9fe0ff;--accent2:#8dffb0}
+html[data-skin="aero"][data-theme="dark"] .hero-core:before{color:#d8f3ff;text-shadow:0 1px 3px rgba(0,40,100,.8)}
+html[data-skin="fluent"] .spark,html[data-skin="fluent"] .orb{display:none!important}
+html[data-skin="fluent"][data-theme="light"] nav a,html[data-skin="fluent"][data-theme="light"] .brand b,html[data-skin="fluent"][data-theme="light"] .clock,html[data-skin="fluent"][data-theme="light"] #clock{color:var(--text);text-shadow:none}
+html[data-skin="fluent"][data-theme="light"] nav a{background:rgba(255,255,255,.6)!important;border-color:var(--line2)!important}
+html[data-skin="fluent"][data-theme="light"] nav a[aria-current=page]{color:#fff;background:linear-gradient(180deg,#7280f0,#4a5ad8)!important}
+html[data-skin="fluent"][data-theme="light"] .marquee span{color:var(--soft);text-shadow:none}
+html[data-skin="fluent"] nav a{text-shadow:none}
+.sec>.wrap .eyebrow,.hero>.wrap .eyebrow,.win>.eyebrow{user-select:none;-webkit-user-select:none}

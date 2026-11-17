@@ -32,6 +32,14 @@ NL.setTheme=theme=>{                              // сменить тему и 
   applyTheme(theme);
   try{localStorage.setItem('northling-theme',theme==='light'?'light':'dark')}catch{}
 };
+/* ——— скины: classic | aero | fluent (css/v262.css) ——— */
+const SKINS=['classic','aero','fluent'];
+NL.setSkin=skin=>{
+  const v=SKINS.includes(skin)?skin:'classic';
+  document.documentElement.dataset.skin=v;
+  try{localStorage.setItem('northling-skin',v)}catch{}
+  document.dispatchEvent(new CustomEvent('nl:skin',{detail:v}));
+};
 let initialTheme=document.documentElement.dataset.theme||'dark';
 try{const storedTheme=localStorage.getItem('northling-theme');if(storedTheme==='light'||storedTheme==='dark')initialTheme=storedTheme}catch{}
 applyTheme(initialTheme);

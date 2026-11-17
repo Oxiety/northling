@@ -2,6 +2,7 @@
    НАСТРОЙКИ (js/settings.js)
    ---------------------------------------------------------------------
    Что делает: кнопка-шестерёнка в таскбаре открывает окно настроек:
+     • Скин: Классика / Frutiger Aero / Fluent (html[data-skin], localStorage northling-skin)
      • Тема: светлая / тёмная
      • Оптимизация: авто / включена / выключена. «Лёгкий режим» убирает
        самые тяжёлые эффекты (размытие стекла, дрожание окон, фон),
@@ -51,6 +52,10 @@
     <header class="pop-bar"><span class="pop-title"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg> настройки</span>
       <button type="button" class="pop-x" aria-label="Закрыть настройки"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
     <div class="settings-body">
+      <section><h3>Скин</h3>
+        <div class="skin-pick" data-group="skin"><button type="button" data-value="classic"><i></i>Классика</button><button type="button" data-value="aero"><i></i>Frutiger Aero</button><button type="button" data-value="fluent"><i></i>Fluent</button></div>
+        <p class="hint">Оформление сайта целиком. «Классика» — фиолетовый Y2K, Aero — небо и стекло, Fluent — современный и спокойный.</p>
+      </section>
       <section><h3>Тема</h3>
         <div class="pseg" data-group="theme"><button type="button" data-value="light">☼ Светлая</button><button type="button" data-value="dark">☾ Тёмная</button></div>
       </section>
@@ -72,6 +77,7 @@
   const paint = () => {                          // подсветить выбранное
     const theme = root.dataset.theme === "light" ? "light" : "dark";
     win.querySelectorAll('[data-group="theme"] button').forEach(b => b.classList.toggle("on", b.dataset.value === theme));
+    win.querySelectorAll('[data-group="skin"] button').forEach(b => b.classList.toggle("on", b.dataset.value === (root.dataset.skin || "classic")));
     win.querySelectorAll('[data-group="perf"] button').forEach(b => b.classList.toggle("on", b.dataset.value === settings.perf));
     win.querySelectorAll('[data-group="playerStyle"] button').forEach(b => b.classList.toggle("on", b.dataset.value === settings.playerStyle));
     win.querySelector('input[data-group="noAnim"]').checked = !!settings.noAnim;
@@ -80,6 +86,10 @@
   win.querySelector('[data-group="theme"]').addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     window.NL.setTheme(b.dataset.value); paint();
+  });
+  win.querySelector('[data-group="skin"]').addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    window.NL.setSkin(b.dataset.value); paint();
   });
   win.querySelector('[data-group="perf"]').addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;

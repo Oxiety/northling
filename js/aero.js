@@ -29,6 +29,8 @@
     bubbles.append(b);
   }
   document.body.prepend(bubbles);
+  /* 2.6.1: мягкие цветные свечения за страницей (цвет задаётся переменными --amb1..3 в css/v261.css) */
+  const amb = document.createElement("div"); amb.className = "amb"; amb.setAttribute("aria-hidden", "true"); amb.innerHTML = "<i></i><i></i><i></i>"; document.body.prepend(amb);
 
   /* ——— 2. полоска загрузки ——— */
   const bar = document.createElement("div");
@@ -54,7 +56,7 @@
     raf = 0; if (!ev) return;
     const e = ev;
     if (cur) {
-      const r = cur.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, k = parseFloat(cur.dataset.tilt) || 6;
+      const r = cur.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, k = parseFloat(cur.dataset.tilt) || 4;
       cur.style.setProperty("--rx", ((.5 - y) * k * 2).toFixed(2) + "deg");
       cur.style.setProperty("--ry", ((x - .5) * k * 2).toFixed(2) + "deg");
       cur.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
@@ -66,7 +68,7 @@
   document.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse" || !fxOn()) return;
     ev = e;
-    const t = e.target.closest ? e.target.closest("[data-tilt]") : null;
+    const t = e.target.closest ? e.target.closest("[data-tilt],.card,.concert-card,.bside-card") : null;
     if (t !== cur) { if (cur) reset(cur); cur = t; if (cur) cur.classList.add("tilting"); }
     if (!raf) raf = requestAnimationFrame(frame);
     sparkle(e);

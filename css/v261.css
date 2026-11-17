@@ -80,3 +80,18 @@ html[data-theme] .hero-visual .frame{box-shadow:0 0 0 7px rgba(255,255,255,.16),
 
 /* мелочи */
 .status{width:fit-content;max-width:100%}
+
+/* ═══ мобильная правка 2.6.1.1 ═══ */
+@media(max-width:760px){
+  html[data-theme] .sec>.wrap,html[data-theme] .win-apps,html[data-theme] .win-contacts{padding:56px 14px 18px;border-radius:22px}
+  .win-apps .app,.win-contacts .contact{padding:12px 14px;gap:12px;border-radius:20px}
+  .win-apps .app{grid-template-columns:52px minmax(0,1fr)!important;align-items:center}
+  .win-apps .app .ico,.win-contacts .contact .ico{width:48px;height:48px;min-width:48px;margin:0;justify-self:start}
+  .win-apps .app h3{font-size:18px}.win-apps .app p{font-size:14px;line-height:1.4;margin:2px 0 0}
+  .win-contacts .contact{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:12px;align-items:center}
+  .win-contacts .contact .ico{grid-row:1/4}
+  .win-contacts .contact .v{overflow-wrap:anywhere;font-size:14px}
+  .section-head h2{font-size:clamp(24px,7.4vw,30px);line-height:1.15}
+  .section-head p{font-size:15px}
+  .aero-spark,.sec .sparkle{display:none}
+}

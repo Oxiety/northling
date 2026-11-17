@@ -102,7 +102,7 @@ html[data-theme="light"] .toy-title .acc{background:linear-gradient(180deg,#8a5c
 .desk-hint{text-align:center;margin:12px 20px 12px}
 
 /* рабочий стол */
-.desk{position:relative;width:min(1180px,calc(100% - 40px));height:clamp(560px,calc(100vh - 170px),740px);margin:6px auto 60px;border-radius:18px;overflow:hidden;isolation:isolate;
+.xdesk{position:relative;width:min(1180px,calc(100% - 40px));height:clamp(560px,calc(100vh - 170px),740px);margin:6px auto 60px;border-radius:18px;overflow:hidden;isolation:isolate;
   border:1px solid rgba(255,255,255,.8);box-shadow:0 24px 70px var(--shadow),0 0 0 4px rgba(190,170,255,.22),inset 0 1px 0 rgba(255,255,255,.9);
   background:
     radial-gradient(circle at 78% 18%,rgba(255,255,255,.75) 0,rgba(190,240,255,.3) 8%,transparent 24%),
@@ -112,8 +112,8 @@ html[data-theme="light"] .toy-title .acc{background:linear-gradient(180deg,#8a5c
     radial-gradient(circle closest-side at 50% 50%,transparent 62%,rgba(255,255,255,.34) 66%,transparent 68%) 62% 62%/180px 180px no-repeat,
     radial-gradient(circle closest-side at 50% 50%,transparent 62%,rgba(255,255,255,.3) 66%,transparent 68%) 90% 72%/70px 70px no-repeat,
     linear-gradient(180deg,#2a1a8a 0,#5e37d4 38%,#a57cf5 68%,#ffa8e8 100%)}
-.desk:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:conic-gradient(from 200deg at 78% 18%,transparent 0 5%,rgba(255,255,255,.14) 7%,transparent 10% 24%,rgba(255,255,255,.1) 27%,transparent 30% 48%,rgba(255,255,255,.12) 51%,transparent 54%);animation:sun-breathe 8s ease-in-out infinite alternate}
-html.no-anim .desk:before,html.lite .desk:before{animation:none}
+.xdesk:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:conic-gradient(from 200deg at 78% 18%,transparent 0 5%,rgba(255,255,255,.14) 7%,transparent 10% 24%,rgba(255,255,255,.1) 27%,transparent 30% 48%,rgba(255,255,255,.12) 51%,transparent 54%);animation:sun-breathe 8s ease-in-out infinite alternate}
+html.no-anim .xdesk:before,html.lite .xdesk:before{animation:none}
 .desk-icons{position:absolute;left:8px;top:8px;bottom:52px;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:4px 2px;z-index:1}
 .dk-ico{width:100px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px 6px;border:1px solid transparent;border-radius:8px;background:none;color:#fff;font:800 12.5px/1.2 var(--body);text-shadow:0 1px 3px rgba(10,0,60,.9),0 0 8px rgba(10,0,60,.7);cursor:pointer;text-align:center;transition:background .2s,border-color .2s,transform .2s var(--ease)}
 .dk-ico:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35)}
@@ -259,7 +259,7 @@ html.no-anim .desk:before,html.lite .desk:before{animation:none}
 
 @media(max-width:760px){
   .ix-tab{padding:0 16px;font-size:14px}
-  .desk{width:calc(100% - 20px);height:calc(100vh - 210px);min-height:520px;margin-bottom:70px}
+  .xdesk{width:calc(100% - 20px);height:calc(100vh - 210px);min-height:520px;margin-bottom:70px}
   .dk-ico{width:78px;font-size:12px}
   .xw:not(.dlg){left:5px!important;top:5px!important;right:5px;bottom:5px;width:auto!important;max-width:none;max-height:none}
   .xw:not(.dlg):not(.front){display:none}

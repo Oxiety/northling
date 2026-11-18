@@ -101,43 +101,17 @@
   const GL = {
     min: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 8.5h7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
     max: '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.4" y="2.6" width="7.2" height="6.8" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>',
-    res: '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="3.8" y="1.8" width="6" height="5.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.2" y="4.2" width="6" height="5.6" rx="1.1" fill="rgba(0,0,0,.001)" stroke="currentColor" stroke-width="1.5"/></svg>',
     cls: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'
   };
+  /* Кнопки в заголовке окна — чистая декорация: не кнопки, не фокусируются, ничего не делают. */
   const decorate = () => {
     document.querySelectorAll(WIN).forEach((w) => {
       if (w.querySelector(":scope>.nl-wc") || !(w.querySelector(":scope>.eyebrow") || (w.matches(".hero>.wrap") && w.querySelector(".eyebrow.pillish")))) return;
-      const box = document.createElement("span"); box.className = "nl-wc";
-      box.innerHTML = `<button type="button" class="wc-min" aria-label="Свернуть окно" title="Свернуть">${GL.min}</button><button type="button" class="wc-max" aria-label="Развернуть окно" title="Развернуть">${GL.max}</button><button type="button" class="wc-x" aria-label="Закрыть окно" title="Закрыть">${GL.cls}</button>`;
+      const box = document.createElement("span"); box.className = "nl-wc"; box.setAttribute("aria-hidden", "true");
+      box.innerHTML = `<i class="wc-min">${GL.min}</i><i class="wc-max">${GL.max}</i><i class="wc-x">${GL.cls}</i>`;
       w.append(box);
     });
   };
-  const shake = (w) => { w.classList.remove("nl-shake"); void w.offsetWidth; w.classList.add("nl-shake"); setTimeout(() => w.classList.remove("nl-shake"), 560); };
-  const toggleMin = (w) => {
-    if (w.classList.contains("nl-max")) return;
-    if (w.classList.contains("nl-min")) { w.style.height = w._h + "px"; setTimeout(() => { w.classList.remove("nl-min"); w.style.height = ""; }, 360); }
-    else { w._h = w.offsetHeight; w.style.height = w._h + "px"; void w.offsetHeight; w.classList.add("nl-min"); w.style.height = "42px"; }
-  };
-  const unmax = (w) => {
-    w.classList.remove("nl-max"); document.documentElement.classList.remove("nl-has-max");
-    if (w._ph) { w._ph.remove(); w._ph = null; }
-    const b = w.querySelector(".wc-max"); if (b) { b.innerHTML = GL.max; b.title = "Развернуть"; }
-    w.classList.remove("nl-pop"); void w.offsetWidth; w.classList.add("nl-pop");
-  };
-  const toggleMax = (w) => {
-    if (w.classList.contains("nl-max")) return unmax(w);
-    if (w.classList.contains("nl-min")) { w.classList.remove("nl-min"); w.style.height = ""; }
-    const ph = document.createElement("div"); ph.className = "nl-ph"; ph.style.cssText = `height:${w.offsetHeight}px;grid-column:${getComputedStyle(w).gridColumnStart}/${getComputedStyle(w).gridColumnEnd};margin:${getComputedStyle(w).margin}`;
-    w.before(ph); w._ph = ph; w.style.translate = ""; w.classList.add("nl-max", "nl-pop"); document.documentElement.classList.add("nl-has-max");
-    const b = w.querySelector(".wc-max"); if (b) { b.innerHTML = GL.res; b.title = "Свернуть в окно"; }
-    w.scrollTop = 0;
-  };
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest && e.target.closest(".nl-wc button"); if (!btn) return;
-    const w = btn.closest(WIN); if (!w) return; e.preventDefault(); e.stopPropagation();
-    if (btn.classList.contains("wc-min")) toggleMin(w); else if (btn.classList.contains("wc-max")) toggleMax(w); else shake(w);
-  }, true);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const m = document.querySelector(".nl-max"); if (m) unmax(m); } });
   let drag = null;
   document.addEventListener("pointerdown", (e) => {
     if (e.pointerType !== "mouse" || e.button !== 0 || !fxOn() || innerWidth < 900) return;
@@ -160,16 +134,20 @@
   };
 
 
-  /* ——— 9. «(В РАЗРАБОТКЕ)» в заголовке Интерактива уходит в бейдж, а не клеится к слову «чик» ——— */
+  /* ——— 9. «(В РАЗРАБОТКЕ)» в заголовке («Интерактивчик», «Обо мне») уходит в бейдж, а не клеится к слову ——— */
   const badgeTitle = () => {
-    const t = document.querySelector("h1.neon [data-tx=title]"); if (!t) return;
-    const run = () => {
-      const m = /^(.*?)\s*\(([^)]+)\)\s*$/.exec(t.textContent); if (!m) return;
-      t.textContent = m[1];
-      let b = document.querySelector(".neon-badge"); if (!b) { b = document.createElement("span"); b.className = "neon-badge"; t.closest("h1").after(b); }
-      b.textContent = m[2];
-    };
-    run(); new MutationObserver(run).observe(t, { childList: true, characterData: true, subtree: true });
+    document.querySelectorAll("h1.neon [data-tx=title], .ab-hero h1[data-tx=name]").forEach(t => {
+      if (t.dataset.badgeWatch) return; t.dataset.badgeWatch = "1";
+      const h = t.closest("h1");
+      const run = () => {
+        const m = /^(.*?)\s*\(([^)]+)\)\s*$/.exec(t.textContent); if (!m) return;
+        t.textContent = m[1];
+        let b = h.nextElementSibling && h.nextElementSibling.classList.contains("neon-badge") ? h.nextElementSibling : null;
+        if (!b) { b = document.createElement("span"); b.className = "neon-badge"; h.after(b); }
+        b.textContent = m[2];
+      };
+      run(); new MutationObserver(run).observe(t, { childList: true, characterData: true, subtree: true });
+    });
   };
 
   /* страница могла перерисоваться: сбросить текущую карточку */

@@ -308,19 +308,14 @@ html.hide-about .win-about{display:none!important}
 /* ═══ 2.6.2.2: настоящие кнопки окон ═══ */
 .sec>.wrap:after,.hero>.wrap:after,.win:after{background:none!important;display:none}
 .nl-wc{position:absolute;right:10px;top:8px;z-index:7;display:flex;gap:6px}
-.nl-wc button{display:grid;place-items:center;width:23px;height:23px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.92);color:#fff;cursor:pointer;
+.nl-wc i{display:grid;place-items:center;width:23px;height:23px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.92);color:#fff;cursor:default;pointer-events:none;font-style:normal;
   background:radial-gradient(circle at 50% 8%,rgba(255,255,255,.95) 0,rgba(255,255,255,.34) 42%,rgba(255,255,255,.08) 43%,rgba(255,255,255,.4) 100%);
   box-shadow:0 1px 3px rgba(0,30,90,.45),inset 0 -3px 5px rgba(0,30,100,.25);transition:transform .15s,box-shadow .2s,filter .2s}
-.nl-wc button svg{width:12px;height:12px;filter:drop-shadow(0 1px 1px rgba(0,20,80,.6))}
-.nl-wc button:hover{transform:translateY(-1px) scale(1.08);box-shadow:0 0 12px rgba(255,255,255,.95),inset 0 -3px 5px rgba(0,30,100,.2)}
-.nl-wc button:active{transform:scale(.94);filter:brightness(.92)}
+.nl-wc i svg{width:12px;height:12px;filter:drop-shadow(0 1px 1px rgba(0,20,80,.6))}
 .nl-wc .wc-x{background:radial-gradient(circle at 50% 8%,rgba(255,220,210,.95) 0,rgba(255,110,90,.8) 40%,#c8200f 41%,#f27a64 100%)}
-.nl-wc .wc-x:hover{box-shadow:0 0 14px rgba(255,110,80,.95),inset 0 -3px 5px rgba(120,0,0,.3)}
-html[data-skin="fluent"][data-theme="dark"] .nl-wc button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#d3d8ee;box-shadow:none}
-html[data-skin="fluent"][data-theme="light"] .nl-wc button{background:rgba(40,50,120,.06);border-color:rgba(40,50,120,.2);color:#39406a;box-shadow:none}
-html[data-skin="fluent"] .nl-wc button svg{filter:none}
-html[data-skin="fluent"] .nl-wc button:hover{background:color-mix(in srgb,var(--accent) 24%,transparent);box-shadow:0 0 0 1px var(--accent)}
-html[data-skin="fluent"] .nl-wc .wc-x:hover{background:#e5484d;color:#fff;border-color:#e5484d;box-shadow:none}
+html[data-skin="fluent"][data-theme="dark"] .nl-wc i{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#d3d8ee;box-shadow:none}
+html[data-skin="fluent"][data-theme="light"] .nl-wc i{background:rgba(40,50,120,.06);border-color:rgba(40,50,120,.2);color:#39406a;box-shadow:none}
+html[data-skin="fluent"] .nl-wc i svg{filter:none}
 html[data-skin="fluent"] .nl-wc{top:7px;right:12px}
 /* развёрнутое окно */
 .nl-max{position:fixed!important;inset:12px 12px 74px 12px!important;width:auto!important;height:auto!important;max-width:none!important;margin:0!important;z-index:90!important;overflow:auto!important;transform:none!important;translate:none!important;
@@ -328,7 +323,7 @@ html[data-skin="fluent"] .nl-wc{top:7px;right:12px}
 .nl-max.win-hero,.nl-max.win-about{display:flex!important;flex-direction:column;justify-content:center}
 .nl-ph{visibility:hidden}
 .nl-max .nl-wc{position:sticky;float:right;margin:-52px -2px 0 0;top:8px}
-@media(max-width:760px){.nl-max{inset:8px 8px 70px 8px!important}.nl-wc button{width:26px;height:26px}.nl-wc{gap:5px}}
+@media(max-width:760px){.nl-max{inset:8px 8px 70px 8px!important}.nl-wc i{width:26px;height:26px}.nl-wc{gap:5px}}
 
 /* ═══ главная: три окна вместе — «что здесь есть» слева, справа «обо мне» над «контактами» ═══ */
 .win-apps{grid-row:span 2}

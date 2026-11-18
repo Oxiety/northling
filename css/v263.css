@@ -1,0 +1,71 @@
+/* ═══ v2.6.3 — «Конфетка»: чистые заголовки без сетки, окна по ширине, полировка ═══
+   Грузится последним. Только переменные (--outline, --hot, --accent2), поэтому скины Aero и Fluent красятся сами,
+   gen_skin_colors.py для этого файла не нужен.
+
+   Что чиним:
+   1. «Сетка» в шрифте. У h2 стоит толстая обводка (-webkit-text-stroke), а у акцентных слов («стол», .grad) заливка
+      была прозрачной под градиент. Обводка рисовалась поверх пустоты и показывала все внутренние контуры
+      вариативного шрифта Unbounded — получалась решётка. Теперь у слов с акцентом заливка сплошная.
+   2. Заголовки вкладок снова «наклейки»: белая заливка, тёмная обводка, цветная тень (как в 2.5–2.6).
+   3. Окно «Рабочий стол» было на всю ширину страницы: селектор main>.toy-intro не цеплялся, окно лежит в .ix-pane. */
+
+/* ——— 1–2. заголовки-наклейки ——— */
+html[data-theme]:not([data-skin="fluent"]) :is(.section-head h2,.hero h2,.toy-title,.ab-sec h2,.ab-h h2){
+  color:#fff;-webkit-text-fill-color:#fff;
+  -webkit-text-stroke:4px var(--outline);paint-order:stroke fill;
+  filter:drop-shadow(0 3px 0 var(--hot));
+  text-shadow:none;letter-spacing:.01em;text-wrap:balance}
+@media(max-width:760px){
+  html[data-theme]:not([data-skin="fluent"]) :is(.section-head h2,.hero h2,.toy-title,.ab-sec h2,.ab-h h2){-webkit-text-stroke:5px var(--outline)}}
+
+/* имя в баннере «Обо мне» на главной: градиентная заливка + обводка давали сетку, обводка не нужна */
+html[data-theme] h2.wa-name{-webkit-text-stroke:0!important;paint-order:normal!important}
+
+/* акцентное слово внутри заголовка: сплошной цвет вместо прозрачной заливки */
+html[data-theme] h2 :is(.acc,.grad){
+  background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  filter:none!important;text-shadow:none!important;
+  color:var(--candy)!important;-webkit-text-fill-color:var(--candy)!important}
+html[data-theme]{--candy:color-mix(in srgb,var(--hot) 42%,#fff)}
+html[data-skin="fluent"][data-theme]{--candy:var(--accent2)}
+
+/* Fluent: плоские заголовки, как и задумано, только без обводки и без сетки */
+html[data-skin="fluent"][data-theme] :is(.section-head h2,.hero h2,.toy-title){
+  -webkit-text-stroke:0;paint-order:normal;filter:none;color:var(--text);-webkit-text-fill-color:currentColor;
+  text-shadow:0 2px 0 color-mix(in srgb,var(--accent) 28%,transparent)}
+html[data-skin="fluent"][data-theme] h2 :is(.acc,.grad){color:var(--accent2)!important;-webkit-text-fill-color:var(--accent2)!important}
+
+/* ——— 3. окно «Рабочий стол» по ширине рабочего стола ——— */
+.toy-intro{width:min(1180px,calc(100% - 40px));margin:22px auto 6px;text-align:center}
+.toy-intro .lead{margin-inline:auto;max-width:62ch}
+.desk-hint{width:min(1180px,calc(100% - 40px));margin:0 auto 8px;text-align:center}
+@media(max-width:760px){.toy-intro,.desk-hint{width:calc(100% - 20px)}}
+
+/* ——— бейдж «в разработке» рядом с именем в «Обо мне» ——— */
+.ab-id .neon-badge{display:block;width:max-content;margin:2px 0 12px}
+
+/* ——— «о себе»: буквица отрывалась от слова и была тусклой, убираем ——— */
+.ab-bio::first-letter{float:none;padding:0;font:inherit;background:none;-webkit-text-fill-color:currentColor;color:inherit;filter:none}
+
+/* ——— полировка: леденцовые детали ——— */
+/* подписи-«таблетки» и кнопки чуть глянцевее при наведении */
+.btn{transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,filter .25s}
+.btn:hover{transform:translateY(-2px) scale(1.02);filter:saturate(1.12) brightness(1.04)}
+.btn:active{transform:translateY(0) scale(.98)}
+html.no-anim .btn:hover{transform:none}
+
+/* текст в окнах читается лучше на стеклянном фоне */
+.lead,.section-head p{text-shadow:0 1px 0 color-mix(in srgb,var(--outline) 55%,transparent)}
+html[data-theme="light"] :is(.lead,.section-head p){text-shadow:0 1px 0 rgba(255,255,255,.8)}
+
+/* заголовки карточек: мягкое свечение вместо плоского цвета */
+.card strong,.concert-card h3,.bside-card h3,.project h3{text-shadow:0 1px 0 color-mix(in srgb,var(--outline) 45%,transparent),0 0 18px color-mix(in srgb,var(--accent) 35%,transparent)}
+html[data-theme="light"] :is(.card strong,.concert-card h3,.bside-card h3,.project h3){text-shadow:0 1px 0 rgba(255,255,255,.85)}
+
+/* системный запас: если вариативный шрифт всё-таки рисует контуры внахлёст, закрашиваем их сплошной заливкой */
+h1,h2,h3,.home-wordmark{font-synthesis:none;text-rendering:geometricPrecision}
+
+/* ——— кнопки в заголовках окон: только украшение, всегда круглые, во всех скинах ——— */
+.nl-wc,.nl-wc *{pointer-events:none;cursor:default;user-select:none}
+.nl-wc i{border-radius:50%!important;width:23px;height:23px;aspect-ratio:1}
+.xw-btns button,.xw-btns .xw-x{border-radius:50%!important}

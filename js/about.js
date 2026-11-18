@@ -156,6 +156,8 @@
       stagger(exp); fill($("abExpList"), $("abExp"), exp);
 
       /* ——— проекты ——— */
+      const MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+      const projDate = (v) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v).trim()); return m ? `${+m[3]} ${MONTHS[+m[2] - 1] || ""} ${m[1]}` : String(v).trim(); };
       const projs = list("projects").filter((p) => has(p.title)).map((p) => {
         const url = safeUrl(p.url), a = el(url ? "a" : "div", "ab-proj"); a.dataset.tilt = "5";
         if (url) { a.href = url; if (/^https?:/i.test(url)) { a.target = "_blank"; a.rel = "noopener noreferrer"; } }
@@ -163,6 +165,7 @@
         let host = ""; try { host = url ? new URL(url).hostname.replace(/^www\./, "") : ""; } catch (_) {}
         bar.append(el("span", "", host || "project"));
         const body = el("div", "ab-proj-body"); body.append(el("h3", "", p.title)); if (has(p.text)) body.append(el("p", "", p.text));
+        if (has(p.date)) { const dt = el("div", "ab-proj-date"); dt.append(el("i", ""), el("span", "", "создан"), el("b", "", projDate(p.date))); body.append(dt); }
         a.append(bar, body);
         if (url) { const go = el("span", "ab-go"); go.append(icon("arrow")); a.append(go); }
         a.append(el("i", "ab-glare")); return a;

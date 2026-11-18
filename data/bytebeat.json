@@ -1,0 +1,44 @@
+{
+ "presets": [
+  {
+   "id": "retrogradation",
+   "name": "Retrogradation",
+   "by": "northling",
+   "rate": 32000,
+   "mode": "byte",
+   "len": 172,
+   "desc": "Брит-рок на восьми битах: интро, два куплета, два припева, гитарное соло и аутро. Двенадцать секций примерно по 14 секунд.",
+   "code": "s=t/32000,\nb=s*4.46,\nstep=b|0,\nbar=(step>>3),\nsec=(bar>>3)%12,\n\n// Song structure:\n// 0: Intro | 1-2: Verse 1 | 3-4: Chorus 1 | 5: Verse 2 | 6-7: Chorus 2 | 8-9: Guitar Solo | 10-11: Outro Chorus\nisIntro=sec==0,\nisVerse=sec==1||sec==2||sec==5,\nisChorus=sec==3||sec==4||sec==6||sec==7||sec>=10,\nisSolo=sec==8||sec==9,\n\n// Chords: Verse/Solo (G - F - C - C) vs Chorus (G - D - Am - C)\nbarIn4=bar&3,\nvRoot=[98.00, 87.31, 65.41, 65.41][barIn4],\ncRoot=[98.00, 73.42, 110.00, 130.81][barIn4],\nroot=isChorus?cRoot:vRoot,\n\n// Melodies (semitones above root)\nvMel=[12,12,14,12, 10,10,12,10, 7,7,9,7, 5,7,9,12, 14,14,12,10, 12,12,10,7, 9,9,7,5, 7,5,3,0][step&31],\ncMel=[19,19,19,17, 16,16,14,12, 14,14,14,12, 11,11,9,7, 12,12,14,16, 17,16,14,12, 14,16,14,12, 12,12,12,12][step&31],\nsMel=[24,22,19,22, 24,26,24,22, 19,17,15,17, 19,22,19,17, 24,24,26,28, 29,28,26,24, 22,19,22,24, 24,24,24,24][step&31],\n\nmel=isIntro?-99:(isSolo?sMel:(isChorus?cMel:vMel)),\nvib=isSolo?Math.sin(s*38)*0.015:0,\nleadFreq=root*Math.pow(2,mel/12)*(1+vib),\nleadVol=isIntro?0:(isSolo?48:(isChorus?44:34)),\nlead=mel<-50?0:(((t*leadFreq*256/32000)&128)?leadVol:0),\n\n// Driving 8th-note Oasis rhythm guitar chug + power fifth\nchugEnv=1-((b*2)%1),\nchugVol=isIntro?22:(isChorus?38:28),\nrhythm1=((t*root*2*256/32000)&128)?(chugEnv*chugVol):0,\nrhythm5=((t*root*3*256/32000)&128)?(chugEnv*(isChorus?26:12)):0,\n\n// Bassline (enters after intro)\nbass=((t*root*256/32000)&128)?(isIntro?0:44):0,\n\n// Drums (kick, snare, hi-hat)\nhat=((t*8191^(t>>2))&255)/255*(1-((b*2)%1))*16,\nkickEnv=Math.max(0,1-(b%1)*3.2),\nkick=isIntro?0:(Math.sin(Math.pow(kickEnv,2)*25)*42+42),\nsnareEnv=Math.max(0,1-((b+1)%2)*2.6),\nsnare=(!isIntro&&(step&1))?(((t*1973^(t>>3))&255)/255)*snareEnv*52:0,\n\n(lead+rhythm1+rhythm5+bass+hat+kick+snare)&255"
+  },
+  {
+   "id": "bubblegum",
+   "name": "Bubble Gum Arcade",
+   "by": "northling",
+   "rate": 22050,
+   "mode": "byte",
+   "len": 51,
+   "desc": "Чиптюн на 150 BPM: C – Am – F – G. Арпеджио, треугольный бас и мелодия, потом сниры и хэты, в конце брейк.",
+   "code": "// «Bubble Gum Arcade» — чиптюн, 150 BPM, C – Am – F – G\n// 0–7 такты: арпеджио, бас, кик · 8–15: + мелодия · 16–23: + сниры и хэты · 24–31: брейк без ударных\ns=t/22050,\nb=s*2.5,\nstep=(s*10)|0,\nbar=step>>4,\nch=bar&3,\nsec=(bar>>3)&3,\nroot=[65.41,55,43.65,49][ch],\nrnd=(x)=>{x=imul(x^x>>>15,0x85ebca6b);x=imul(x^x>>>13,0xc2b2ae35);return (x^x>>>16)&255},\n\n// арпеджио: 1/16, пульс 25%\nthird=ch==1?3:4,\noff=[0,third,7,12][[0,1,2,3,2,1,2,3][step&7]],\naf=root*4*pow(2,off/12),\narp=(((t*af*256/22050)&255)<64?(sec==3?26:18):0),\n\n// бас: треугольник, восьмые с прыжком на октаву\nbf=root*((step>>1&3)==2?2:1),\nbx=(t*bf*256/22050)&255,\nbass=abs(bx-128)*.32,\n\n// мелодия по аккордам (полутоны над C4), -99 — пауза\nmel=[[12,-99,16,19,16,-99,12,16],[9,-99,12,16,21,-99,16,12],[9,-99,12,17,12,-99,9,12],[14,-99,11,14,19,-99,14,11]][ch][(step>>1)&7],\ngate=((s*5)%1)<.85,\nlf=261.63*pow(2,mel/12),\nlead=(sec==0||sec==3||mel<-50||!gate)?0:(((t*lf*256/22050)&255)<(sec==2?128:96)?(sec==2?34:28):0),\n\n// ударные\nkickEnv=max(0,1-(b%1)*3.5),\nkick=sec==3?0:kickEnv*(sin(pow(kickEnv,2)*30)*30+30),\nsnEnv=max(0,1-((b+1)%2)*2.6),\nsnare=sec>=2&&sec<3?rnd(t)/255*snEnv*40:0,\nhat=(sec==2&&(step&3)==2)?rnd(t+77)/255*max(0,1-((s*10)%1)*4)*12:0,\n\n(arp+bass+lead+kick+snare+hat)*1.3"
+  },
+  {
+   "id": "nightdrive",
+   "name": "Night Drive",
+   "by": "northling",
+   "rate": 32000,
+   "mode": "byte",
+   "len": 77,
+   "desc": "Синтвейв на 100 BPM: пэд, пилообразный бас, арпеджио с эхом, ударные и соло с вибрато. Каждая секция добавляет слой.",
+   "code": "// «Night Drive» — синтвейв, 100 BPM, Am – F – C – G (по два такта на аккорд)\n// 0: пэд и бас · 1: + арпеджио с эхом · 2: + ударные · 3: + соло с вибрато\ns=t/32000,\nb=s*1.6667,\nstep=(s*6.6667)|0,\nbar=step>>4,\nch=(bar>>1)&3,\nsec=(bar>>3)&3,\nroot=[55,43.65,65.41,49][ch],\nthird=ch==0?3:4,\nrnd=(x)=>{x=imul(x^x>>>15,0x85ebca6b);x=imul(x^x>>>13,0xc2b2ae35);return (x^x>>>16)&255},\n\n// пэд: три пилы с лёгкой расстройкой, плавно «дышит» каждый такт\nswell=.55+.45*sin(s*PI*2/2.4*.5),\npf=root*4,\npad=(((t*pf*256/32000)&255)+((t*pf*1.004*256/32000)&255)+((t*pf*pow(2,third/12)*256/32000)&255)+((t*pf*pow(2,third/12)*.996*256/32000)&255)+((t*pf*1.4983*256/32000)&255))*.032*swell,\n\n// бас: пила, восьмые, иногда прыжок на октаву\nep=(s*3.3333)%1,\nbf=root*[1,1,2,1,1,1,2,1][(step>>1)&7],\nbass=((t*bf*256/32000)&255)*.13*(1-ep*.5),\n\n// арпеджио с эхом (A — функция, считает ноту по любому моменту времени x)\nA=(x,k=x*.00020833|0,c=(k>>5)&3,th=c==0?3:4,r=[55,43.65,65.41,49][c],o=[0,th,7,12,7,th][k%6],f=r*8*pow(2,o/12))=>x<0?0:(((x*f*256/32000)&255)<64?14:0),\narp=sec==0?0:A(t)+A(t-14400)*.55+A(t-28800)*.3,\n\n// ударные\nkickEnv=max(0,1-(b%1)*3.4),\nkick=sec<2?0:kickEnv*(sin(pow(kickEnv,2)*28)*28+28),\nsnEnv=max(0,1-((b+1)%2)*2.4),\nsnare=sec<2?0:rnd(t)/255*snEnv*34,\nhat=(sec<2||!(step&1))?0:rnd(t+99)/255*max(0,1-((s*6.6667)%1)*3)*9,\n\n// соло: по ноте на такт, вибрато после первой четверти, эхо\nM=(x,k=x*.00006510|0,lf=[659.26,587.33,523.25,587.33,659.26,783.99,659.26,587.33][k&7],ph=(x*.00006510)%1,vib=1+(ph>.3?.012*sin(x/32000*38):0))=>x<0?0:(((x*lf*vib*256/32000)&255)<128?26*(1-ph*.5):0),\nlead=sec<3?0:M(t)+M(t-14400)*.4,\n\n(pad+bass+arp+kick+snare+hat+lead)*1.3"
+  },
+  {
+   "id": "classic1",
+   "name": "Классика №1",
+   "by": "народное",
+   "rate": 8000,
+   "mode": "byte",
+   "len": 65,
+   "desc": "Одна строчка, никаких нот. С этой формулы обычно и начинается знакомство с bytebeat.",
+   "code": "// «Классика №1» — народная формула в духе 2011 года, 8000 Гц.\n// Ни нот, ни инструментов: одна строчка с побитовыми операциями, и она играет сама.\n(t*(t>>5|t>>8))>>(t>>16)"
+  }
+ ]
+}

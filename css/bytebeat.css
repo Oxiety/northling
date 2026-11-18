@@ -1,0 +1,84 @@
+/* ═══ Bytebeat-студия (js/bytebeat.js) — окно на рабочем столе ═══ */
+.xw-body.ap-bb{display:flex;flex-direction:column;padding:0;background:#efe8ff;overflow:auto}
+.ap-bb *{box-sizing:border-box}
+
+/* кнопки внутри окна компактнее глобальных «таблеток» */
+.ap-bb .btn.sm{min-height:0;height:28px;padding:0 11px;font-size:12.5px;line-height:1;border-radius:9px;white-space:nowrap}
+.ap-bb .btn.sm:hover{transform:translateY(-1px)}
+
+/* цвет текста кнопок фиксируем: скин Fluent в тёмной теме делал его белым на светлом фоне окна */
+html .ap-bb .btn{color:#2a1966!important;text-shadow:none!important}
+html .ap-bb .btn.primary{color:#fff!important;text-shadow:0 1px 2px rgba(40,10,130,.6)!important}
+
+/* панель сверху */
+.bb-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:6px 8px;background:linear-gradient(180deg,#fff,#e8e0fb);border-bottom:1px solid #cfc3f2}
+.bb-f{display:inline-flex;align-items:center;gap:5px;font:800 11.5px/1 var(--body);color:#5a49a0;text-transform:uppercase;letter-spacing:.03em}
+.ap-bb select,.ap-bb input[type=number]{height:26px;padding:0 6px;border:1px solid #a58cff;border-radius:7px;background:linear-gradient(180deg,#fff,#efe8ff);color:#2a1966;font:700 12.5px var(--body);text-transform:none;letter-spacing:0}
+.ap-bb input[type=number]{width:58px}
+.ap-bb select:focus-visible,.ap-bb input:focus-visible,.ap-bb textarea:focus-visible,.bb-it:focus-visible{outline:2px solid #7a4cf0;outline-offset:1px}
+.bb-vol input{width:92px;accent-color:#7a4cf0}
+
+/* список + редактор */
+.bb-main{display:grid;grid-template-columns:196px minmax(0,1fr);flex:none}
+.bb-list{display:flex;flex-direction:column;gap:4px;padding:8px;border-right:1px solid #cfc3f2;background:linear-gradient(180deg,#f7f3ff,#e9e1fb);overflow:auto;max-height:430px}
+.bb-list h4,.bb-help h4{margin:6px 2px 2px;font:900 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#7a63c8}
+.bb-list h4:first-child{margin-top:0}
+.bb-list ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.bb-list .btn{margin-top:6px;align-self:flex-start}
+.bb-it{display:grid;gap:2px;width:100%;padding:6px 9px;text-align:left;border:1px solid transparent;border-radius:9px;background:rgba(255,255,255,.55);color:#2a1966;font:600 13px/1.2 var(--body);cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.bb-it b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bb-it small{color:#7a63c8;font:700 10.5px/1.2 var(--body)}
+.bb-it:hover{background:#fff;border-color:#c9b8ff;transform:translateX(2px)}
+.bb-it.on{background:linear-gradient(180deg,#d9c8ff,#b99bff);border-color:#7a4cf0;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.bb-it.on small{color:#4b2fb0}
+.bb-none{font-size:11.5px;line-height:1.35;color:#7a63c8;padding:2px 4px}
+
+.bb-ed{display:flex;flex-direction:column;gap:6px;padding:8px;min-width:0}
+.bb-name{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bb-name input{flex:1;min-width:120px;height:30px;padding:0 8px;border:1px solid transparent;border-radius:8px;background:transparent;color:#2a1966;font:800 19px var(--display,var(--body))}
+.bb-name input:hover,.bb-name input:focus{border-color:#a58cff;background:#fff;outline:0}
+.bb-by{font:700 11.5px var(--body);color:#7a63c8}
+.bb-desc{margin:-2px 2px 0;font:600 12.5px/1.4 var(--body);color:#5a49a0}
+.bb-desc[hidden]{display:none}
+
+.ap-bb textarea[data-k=code]{display:block;width:100%;height:132px;resize:vertical;min-height:80px;padding:9px 11px;border:1px solid #3c2a99;border-radius:9px;background:#1b1445;color:#e9e4ff;caret-color:#ff7ad9;font:500 12.5px/1.5 'JetBrains Mono',ui-monospace,Consolas,monospace;tab-size:2;white-space:pre;overflow:auto;box-shadow:inset 0 2px 8px rgba(0,0,0,.35)}
+.ap-bb textarea[data-k=code]::selection{background:#6a47e8}
+
+.bb-status{display:flex;align-items:flex-start;gap:7px;min-height:20px;font:700 12px/1.35 var(--body);color:#4b3a95}
+.bb-status i{flex:none;width:9px;height:9px;margin-top:3px;border-radius:50%;background:#bbb;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.bb-status[data-k=ok] i{background:#27d17a;box-shadow:0 0 0 2px rgba(255,255,255,.7),0 0 8px #27d17a}
+.bb-status[data-k=err] i{background:#ff4d5e;box-shadow:0 0 0 2px rgba(255,255,255,.7),0 0 8px #ff4d5e}
+.bb-status[data-k=err] span{color:#b3122b}
+.bb-status[data-k=wait] i{background:#ffc83d;animation:bb-pulse 1s infinite}
+@keyframes bb-pulse{50%{opacity:.35}}
+html.no-anim .bb-status[data-k=wait] i{animation:none}
+.bb-status span{min-width:0;overflow-wrap:anywhere}
+
+.bb-scopebox{position:relative;border-radius:10px;overflow:hidden;border:1px solid #3c2a99;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 2px 8px rgba(40,20,120,.25)}
+.bb-scope{display:block;width:100%;height:96px}
+.bb-clock{position:absolute;right:8px;bottom:6px;padding:2px 8px;border-radius:999px;background:rgba(10,6,40,.62);color:#9ff6ff;font:700 11.5px 'JetBrains Mono',ui-monospace,Consolas,monospace;pointer-events:none}
+
+.bb-foot{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.bb-sp{flex:1}
+
+.bb-help{max-height:240px;overflow:auto;padding:10px 14px 12px;border-top:1px solid #cfc3f2;background:#fff;font:500 13px/1.5 var(--body);color:#2a1966}
+.bb-help[hidden]{display:none}
+.bb-help p{margin:4px 0 6px}
+.bb-help ul{margin:2px 0 6px;padding-left:18px}
+.bb-help li{margin:2px 0}
+.bb-help code,.bb-help kbd{padding:1px 5px;border-radius:5px;background:#efe8ff;border:1px solid #d6c9ff;font:600 12px 'JetBrains Mono',ui-monospace,Consolas,monospace;color:#4b2fb0}
+.bb-help kbd{box-shadow:0 1px 0 #b9a6ff}
+.ap-bb [hidden]{display:none!important}
+
+@media(max-width:760px){
+  .bb-main{grid-template-columns:1fr}
+  .bb-list{overflow-y:hidden;flex:none}
+  .bb-it{flex:none}
+  .bb-list{flex-direction:row;flex-wrap:nowrap;align-items:center;max-height:none;border-right:0;border-bottom:1px solid #cfc3f2;overflow-x:auto}
+  .bb-list h4{display:none}
+  .bb-list ul{display:flex;gap:6px}
+  .bb-it{width:auto;min-width:120px}
+  .bb-list .btn{margin:0;flex:none}
+  .bb-vol input{width:70px}
+  .ap-bb textarea[data-k=code]{height:150px}
+}

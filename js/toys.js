@@ -36,6 +36,7 @@
 <symbol id="tk-calc" viewBox="0 0 48 48"><rect x="8" y="4" width="32" height="40" rx="5" fill="url(#tg-lav)" stroke="#5a3cc0" stroke-width="2"/><rect x="12" y="8" width="24" height="9" rx="2" fill="#d6fbff" stroke="#5a3cc0" stroke-width="1.5"/><g><rect x="12" y="21" width="6" height="5" rx="1.4" fill="#7a5cff"/><rect x="21" y="21" width="6" height="5" rx="1.4" fill="#7a5cff"/><rect x="30" y="21" width="6" height="5" rx="1.4" fill="#ff5fb8"/><rect x="12" y="29" width="6" height="5" rx="1.4" fill="#7a5cff"/><rect x="21" y="29" width="6" height="5" rx="1.4" fill="#7a5cff"/><rect x="30" y="29" width="6" height="5" rx="1.4" fill="#ff5fb8"/><rect x="12" y="37" width="6" height="4" rx="1.4" fill="#7a5cff"/><rect x="21" y="37" width="6" height="4" rx="1.4" fill="#7a5cff"/><rect x="30" y="37" width="6" height="4" rx="1.4" fill="#3ddc97"/></g></symbol>
 <symbol id="tk-saver" viewBox="0 0 48 48"><rect x="5" y="7" width="38" height="27" rx="4" fill="#d9d2ff" stroke="#5a3cc0" stroke-width="2"/><rect x="9" y="11" width="30" height="19" rx="2" fill="url(#tg-dark)"/><path d="M12 26l7-9 6 6 4-5 6 8" stroke="#7ff3ff" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M18 34l-2 8h16l-2-8" fill="#b5a6f2" stroke="#5a3cc0" stroke-width="2" stroke-linejoin="round"/><path d="M10 12h20l-8 8z" fill="#fff" opacity=".18"/></symbol>
 <symbol id="tk-bubbles" viewBox="0 0 48 48"><circle cx="22" cy="26" r="16" fill="url(#tg-bub)" stroke="#8ec9ff" stroke-width="2"/><ellipse cx="16" cy="18" rx="6" ry="3.4" fill="#fff" opacity=".9" transform="rotate(-35 16 18)"/><circle cx="37" cy="12" r="6.5" fill="url(#tg-bub)" stroke="#8ec9ff" stroke-width="1.6"/><circle cx="35" cy="10" r="1.8" fill="#fff"/><circle cx="38" cy="38" r="4" fill="url(#tg-bub)" stroke="#8ec9ff" stroke-width="1.4"/></symbol>
+<symbol id="tk-bytebeat" viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="6" fill="url(#tg-dark)" stroke="#5a3cc0" stroke-width="2"/><path d="M8 28h4v-9h4v15h4v-11h4v7h4v-13h4v17h4v-9h4" fill="none" stroke="#7ff3ff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M8 35h32" stroke="#ff6bd6" stroke-width="1.8" stroke-linecap="round" opacity=".8"/><circle cx="9.5" cy="12.5" r="1.6" fill="#ff6bd6"/><circle cx="14.5" cy="12.5" r="1.6" fill="#ffd23f"/><circle cx="19.5" cy="12.5" r="1.6" fill="#38d9a9"/><path d="M7 14.5c1-4 4-5.5 8-5.5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/></symbol>
 <symbol id="tk-errors" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="url(#tg-red)" stroke="#8c0d07" stroke-width="2"/><path d="M16 16l16 16M32 16L16 32" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><path d="M10 15c3-6 9-9 15-9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".7"/></symbol>
 <symbol id="tk-info" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="url(#tg-blue)" stroke="#2457c8" stroke-width="2"/><rect x="21" y="20" width="6" height="14" rx="2" fill="#fff"/><circle cx="24" cy="14" r="3.4" fill="#fff"/></symbol>
 <symbol id="tk-warn" viewBox="0 0 48 48"><path d="M24 4 45 41H3z" fill="#ffd23f" stroke="#b07d00" stroke-width="2.4" stroke-linejoin="round"/><rect x="21.5" y="16" width="5" height="14" rx="2" fill="#3a2a00"/><circle cx="24" cy="35" r="3" fill="#3a2a00"/></symbol>
@@ -406,6 +407,7 @@
   };
 
   const APPS = [
+    { id: "bytebeat", name: "Bytebeat", w: 820, build: (body, ctx) => window.NLBytebeat ? window.NLBytebeat.build(body, ctx) : void (body.textContent = "Студия не загрузилась (js/bytebeat.js). Обнови страницу.") },
     { id: "paint", name: "Рисовалка", w: 700, build: buildPaint },
     { id: "mines", name: "Сапёр", w: 0, build: buildMines },
     { id: "notepad", name: "Блокнот", w: 430, build: buildNotepad },
@@ -485,7 +487,11 @@
       if (o.w) el.style.width = Math.min(o.w, lw - 10) + "px";
       const w = { id: o.id, el, body, close: null };
       if (o.pos) { el.style.left = o.pos[0] + "px"; el.style.top = o.pos[1] + "px"; }
-      else { el.style.left = Math.max(6, Math.min(130 + n * 30, lw - (o.w || 300) - 10)) + "px"; el.style.top = 14 + n * 26 + "px"; }
+      else {
+        /* новые окна появляются правее колонок со значками, а не поверх них (значков теперь больше одной колонки) */
+        const base = mobile() ? 6 : Math.max(130, iconsBox.scrollWidth + 22);
+        el.style.left = Math.max(6, Math.min(base + n * 30, lw - (o.w || 300) - 10)) + "px"; el.style.top = 14 + n * 26 + "px";
+      }
       const ctx = { win: el, dialog: (d) => spawnDialog(d), closeDialogs: () => wins.forEach((x) => x.dlg && x.close()) };
       let cleanup = null;
       try { cleanup = o.build ? o.build(body, ctx) : null; } catch (e) { console.error(e); body.textContent = "Программа упала. Это не шутка."; }

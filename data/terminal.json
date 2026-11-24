@@ -1,30 +1,32 @@
 {
   "eyebrow": "терминал",
   "title": "northlingshell",
-  "text": "Эмулятор терминала.",
+  "text": "Эмулятор терминала. Побаловаться. >:3",
   "prompt": "guest@northling:~$",
   "welcome_1": "northling shell (nlsh) v1.0",
   "welcome_2": "Напиши help, чтобы увидеть команды.",
   "help_title": "Команды:",
   "help_footer": "Tab дополняет, стрелки вверх и вниз листают историю.",
   "unknown": "команда не найдена. Попробуй help.",
-  "neofetch_os": "Windows 11 (да, серьёзно)",
-  "neofetch_kernel": "не Linux",
+  "neofetch_os": "Windows 11",
+  "neofetch_kernel": "Windows NT",
   "neofetch_shell": "nlsh 1.0",
-  "neofetch_warning": "ВНИМАНИЕ: владелец этого сайта никогда в жизни не пользовался Linux и сидит на Windows 11.",
-  "whoami": "guest. но с хорошим вкусом.",
-  "sudo": "sudo: на Windows такого нет, это просто красивое слово. Инцидент никому не отправлен, у сайта нет сервера.",
+  "neofetch_warning": "",
+  "whoami": "маленький madfernorthling",
+  "sudo": "私はすべてを見ている...",
   "fortunes": [
-    "Сегодня ты найдёшь классный трек.",
-    "Не трогай прод в пятницу.",
-    "Кто-то уже думает о тебе. Скорее всего, кот.",
-    "Ctrl+S спасает жизни.",
-    "Твоя удача сейчас на кулдауне, но недолго."
+    "Главное — не тильтовать.",
+    "Окак.",
+    "Сегодня твой уровень сваги зашкаливает.",
+    "Не могай так сильно, ты меня смущаешь~",
+    "Я в своём познании настолько преисполнился...",
+    "Вся твоя жизнь - ABSOLUTE CINEMA.",
+    "Закон Ома: нету денег - сиди дома."
   ],
   "files": [
     {
       "name": "about.txt",
-      "content": "northling: личный сайт. арты, oasis, webdev, фотки и вот это всё.\nсобрано руками и вайб-кодингом, версия {version}."
+      "content": "northling: личный сайт. арты, oasis, webdev, фотки и вот это всё.\nсобрано ручками и вайб-кодингом, версия {version}."
     },
     {
       "name": "secret.txt",
@@ -40,12 +42,32 @@
     {
       "name": "uname",
       "description": "",
-      "output": "Windows_NT 11 northling x86_64. Не Linux, не надейся."
+      "output": "Windows_NT 11 northling x86_64."
     },
     {
       "name": "winver",
       "description": "",
       "output": "Windows 11."
+    },
+    {
+      "name": "wonderwall",
+      "output": "Today is gonna be the day that they're gonna throw it back to you\nBy now, you should've somehow realised what you gotta do\nI don't believe that anybody feels the way I do about you now\nBackbeat, the word is on the street that the fire in your heart is out\nI'm sure you've heard it all before, but you never really had a doubt\nI don't believe that anybody feels the way I do about you now\nAnd all the roads we have to walk are winding\nAnd all the lights that lead us there are blinding\nThere are many things that I would like to say to you\nBut I don't know how\nBecause maybe\nYou're gonna be the one that saves me\nAnd after all\nYou're my wonderwall\nToday was gonna be the day, but they'll never throw it back to you\nBy now, you should've somehow realised what you're not to do\nI don't believe that anybody feels the way I do about you now\nAnd all the roads that lead you there were winding\nAnd all the lights that light the way are blinding\nThere are many things that I would like to say to you\nBut I don't know how\nI said, \"Maybe\nYou're gonna be the one that saves me\nAnd after all\nYou're my wonderwall\"\nI said, \"Maybe (I said maybe)\nYou're gonna be the one that saves me\nAnd after all\nYou're my wonderwall\"\nI said, \"Maybe (I said maybe)\nYou're gonna be the one that saves me (that saves me)\nYou're gonna be the one that saves me (that saves me)\nYou're gonna be the one that saves me\" (that saves me)",
+      "description": "get wonderwalled, idiot"
+    },
+    {
+      "name": "uwu",
+      "description": "uwu",
+      "output": "uwu"
+    },
+    {
+      "name": "nya",
+      "description": "nya :3",
+      "output": "nyaaaa :3"
+    },
+    {
+      "name": "kotik",
+      "description": "Показывает котика :3",
+      "output": "                         .-.\n                          \\ \\\n                           \\ \\\n                            | |\n                            | |\n          /\\---/\\   _,---._ | |\n         /^   ^  \\,'       `. ;\n        ( O   O   )           ;\n         `.=o=__,'            \\\n           /         _,--.__   \\\n          /  _ )   ,'   `-. `-. \\\n         / ,' /  ,'        \\ \\ \\ \\\n        / /  / ,'          (,_)(,_)\n       (,;  (,,)    :333"
     }
   ]
 }

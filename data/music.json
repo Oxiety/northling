@@ -500,6 +500,59 @@
         }
       ],
       "image": "/img/uploads/2026-11-11-210359404-nw1mi.png"
+    },
+    {
+      "name": "Slowdive",
+      "albums": [
+        {
+          "title": "Souvlaki",
+          "tracks": [
+            {
+              "title": "Alison",
+              "file": "https://audio.jukehost.co.uk/01a2247e-d724-7106-a996-0ade41e1d020"
+            },
+            {
+              "title": "Machine Gun",
+              "file": "https://audio.jukehost.co.uk/01a2247e-d735-714d-bb0a-13bf04a70a10"
+            },
+            {
+              "title": "40 Days",
+              "file": "https://audio.jukehost.co.uk/01a2247e-d666-72c7-9896-9e7636026cef"
+            },
+            {
+              "title": "Sing",
+              "file": "https://audio.jukehost.co.uk/01a2247e-d7bf-7361-a3e9-50e1f03ac8fd"
+            },
+            {
+              "title": "Here She Comes",
+              "file": "https://audio.jukehost.co.uk/01a2247e-d5c1-73c4-9b44-5b34a873b63a"
+            },
+            {
+              "title": "Souvlaki Space Station",
+              "file": "https://audio.jukehost.co.uk/01a2247e-d842-7178-9e0a-7257c8579779"
+            },
+            {
+              "title": "When The Sun Hits",
+              "file": "https://audio.jukehost.co.uk/01a2247e-d764-7109-9c39-7141ae50a861"
+            },
+            {
+              "title": "Altogether",
+              "file": "https://audio.jukehost.co.uk/01a2247e-d69f-7115-bac2-0b363ba0599c"
+            },
+            {
+              "title": "Melon Yellow",
+              "file": "https://audio.jukehost.co.uk/01a2247e-d6ed-71f2-846e-0071e06480d8"
+            },
+            {
+              "title": "Dagger",
+              "file": "https://audio.jukehost.co.uk/01a2247e-d6c0-7270-83fd-e30dcdc9340b"
+            }
+          ],
+          "year": "1993",
+          "cover": "/img/uploads/2026-11-29-013104333-y5047.png"
+        }
+      ],
+      "image": "/img/uploads/2026-11-29-013047291-cs9jm.png"
     }
   ]
 }

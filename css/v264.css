@@ -1,0 +1,58 @@
+/* ═══ v2.6.5 — «Ровно»: выравнивание окон, раздел webdev, GitHub ═══
+   Грузится последним. Только переменные темы, поэтому скины подхватывают сами.
+
+   1. Шахматное смещение окон (style.css, «шахматное смещение окон») убрано: окна разной ширины, прижатые
+      то к левому, то к правому краю, читались как ошибка вёрстки. Теперь все окна — одна колонка по центру.
+   2. Главная: нижние окна выровнены по высоте (слева больше нет «дыры»), фото-окно без наклона.
+   3. webdev: карточки проектов с ссылками на GitHub, блок «Под капотом».
+   4. Контакт GitHub. */
+
+/* ——— 1. одна колонка для всех окон ——— */
+@media(min-width:1000px){
+  html[data-theme] .sec:nth-of-type(n)>.wrap{margin-left:auto;margin-right:auto;width:min(1120px,calc(100% - 40px))}
+}
+
+/* ——— 2. главная: ровная сетка ——— */
+@media(min-width:1001px){
+  .desk>.win-hero{align-self:stretch}
+  .desk>.win-photo{transform:none}
+  .desk>.win-apps{align-self:stretch;display:flex;flex-direction:column}
+  .desk>.win-apps .section-head{flex:none}
+  .desk>.win-apps .apps{flex:1;grid-auto-rows:1fr}
+}
+/* пять контактов вместо четырёх: чуть плотнее */
+.win-contacts .buddies{gap:10px}
+
+/* ——— 4. GitHub в контактах (во всех скинах нейтральный графит) ——— */
+.contact-github .ico,
+html[data-skin] .contact-github .ico{color:#fff;border-color:rgba(255,255,255,.85);
+  background:radial-gradient(circle at 50% 6%,rgba(255,255,255,.9) 0,rgba(255,255,255,.16) 46%,transparent 47%),linear-gradient(180deg,#9aa3b8,#3b4254 58%,#6a7388)}
+
+/* ——— 3. webdev ——— */
+.webdev-page .actions{margin-top:26px}
+.webdev-page .actions .btn .i{width:18px;height:18px}
+
+.dev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.card.project.dev-card{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:26px}
+.dev-card.featured{grid-column:1/-1}
+.dev-card h3{font-size:clamp(1.3rem,2.4vw,1.7rem);margin:16px 0 10px}
+.dev-card p{margin:0;color:var(--soft);line-height:1.6}
+.dev-card .tags{margin-top:16px}
+.dev-card .dev-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:18px}
+.dev-card .dev-links .btn{padding:10px 18px;font-size:13px}
+.dev-card .dev-links .btn .i{width:16px;height:16px}
+.dev-card .status{align-self:flex-start}
+
+.stack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:4px}
+.stack-item{padding:22px}
+.stack-item .k{display:block;margin-bottom:10px;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.stack-item h3{margin:0 0 8px;font-size:17px}
+.stack-item p{margin:0;font-size:14.5px;line-height:1.55;color:var(--soft)}
+.stack-item code{font:500 12.5px var(--mono);padding:1px 6px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+
+@media(max-width:1000px){.stack-grid,.dev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dev-grid .dev-card:last-child{grid-column:1/-1}}
+@media(max-width:700px){
+  .dev-grid,.stack-grid{grid-template-columns:1fr}
+  .dev-card.featured{grid-column:auto}
+  .dev-card .dev-links .btn{flex:1 1 auto}
+}

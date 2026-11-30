@@ -54,14 +54,26 @@
     {
       "title": "Studhub",
       "text": "Краудфандинг для студенческих проектов",
-      "url": "Еще не вышел",
+      "url": "https://github.com/Oxiety/studhub-io",
       "date": "2026-09-15"
     },
     {
       "title": "northling.space",
       "text": "Личный сайт: Oasis, webdev, интерактивные штуки.",
-      "url": "https://northling.space",
+      "url": "https://github.com/Oxiety/northling",
       "date": "29 октября 2026"
+    },
+    {
+      "title": "nyarch",
+      "text": "Дотфайлы: Arch Linux + Hyprland",
+      "url": "https://github.com/Oxiety/nyarch",
+      "date": ""
+    },
+    {
+      "title": "n.suite",
+      "text": "Почтовый клиент n.mail и VPS STK 2",
+      "url": "https://github.com/Oxiety/n.suite",
+      "date": ""
     }
   ],
   "contacts_title": "контакты",
@@ -75,6 +87,11 @@
       "label": "Telegram",
       "value": "@m0rning_glory",
       "url": "https://t.me/m0rning_glory"
+    },
+    {
+      "label": "GitHub",
+      "value": "Oxiety",
+      "url": "https://github.com/Oxiety"
     }
   ],
   "status": "на связи",

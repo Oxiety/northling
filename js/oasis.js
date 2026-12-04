@@ -26,7 +26,7 @@ NL.onPage(() => {
       }
       if (songsTarget) {
         const songs = Array.isArray(data.songs) ? data.songs : [];
-        songsTarget.innerHTML = songs.map((song,index) => `<article class="card song rv"><span class="num">${String(index+1).padStart(2,"0")}</span><h3>${esc(song.title)}</h3><p>${esc(song.description)}</p></article>`).join("");
+        songsTarget.innerHTML = songs.map((song,index) => `<article class="track-row rv"><span class="num">${String(index+1).padStart(2,"0")}</span><h3>${esc(song.title)}</h3><p>${esc(song.description)}</p></article>`).join("");
         reveal(songsTarget);
       }
       if (target) {
@@ -41,7 +41,7 @@ NL.onPage(() => {
               <div class="album-meta"><span class="n">${String(index + 1).padStart(2, "0")}</span><span class="album-year">${esc(album.year)}</span></div>
               <h3>${esc(album.title)}</h3>
               <p class="album-description">${esc(album.description)}</p>
-              <ol class="album-tracks">${tracks.map((track, i) => `<li><span>${String(i + 1).padStart(2, "0")}</span>${esc(track)}</li>`).join("")}</ol>
+              <details class="album-more"><summary>Треклист · ${tracks.length}</summary><ol class="album-tracks">${tracks.map((track, i) => `<li><span>${String(i + 1).padStart(2, "0")}</span>${esc(track)}</li>`).join("")}</ol></details>
             </article>`;
           }).join("");
         }

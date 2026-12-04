@@ -26,7 +26,7 @@ NL.onPage(() => {
       }
       if (songsTarget) {
         const songs = Array.isArray(data.songs) ? data.songs : [];
-        songsTarget.innerHTML = songs.map((song,index) => `<article class="card song rv"><span class="num">${String(index+1).padStart(2,"0")}</span><h3>${esc(song.title)}</h3><p>${esc(song.description)}</p></article>`).join("");
+        songsTarget.innerHTML = songs.map((song,index) => `<article class="track-row rv"><span class="num">${String(index+1).padStart(2,"0")}</span><h3>${esc(song.title)}</h3><p>${esc(song.description)}</p></article>`).join("");
         reveal(songsTarget);
       }
       if (target) {
@@ -44,6 +44,25 @@ NL.onPage(() => {
               <ol class="album-tracks">${tracks.map((track, i) => `<li><span>${String(i + 1).padStart(2, "0")}</span>${esc(track)}</li>`).join("")}</ol>
             </article>`;
           }).join("");
+        }
+        // проводник: слева список альбомов, справа выбранный
+        const cards = [...target.querySelectorAll(".album-card")];
+        if (cards.length) {
+          const nav = document.createElement("div");
+          nav.className = "oz-list";
+          const pick = n => {
+            cards.forEach((card, i) => card.hidden = i !== n);
+            [...nav.children].forEach((button, i) => button.setAttribute("aria-pressed", String(i === n)));
+          };
+          albums.forEach((album, i) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.innerHTML = `<span>${esc(album.year)}</span>${esc(album.title)}`;
+            button.addEventListener("click", () => pick(i));
+            nav.append(button);
+          });
+          target.prepend(nav);
+          pick(0);
         }
         reveal(target);
       }

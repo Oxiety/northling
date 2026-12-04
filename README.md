@@ -2,7 +2,7 @@
 
 Личный сайт [northling.space](https://northling.space): арты, фотографии, Oasis, проекты, «рабочий стол» с игрушками и Bytebeat-студией. Стилистика Frutiger Aero / Y2K, три скина, светлая и тёмная тема.
 
-**Версия:** v2.7.3 · **Старт разработки:** 29 октября 2026 · **Автор:** northlinng (GitHub: [northlinng](https://github.com/northlinng))
+**Версия:** v2.7.4 · **Старт разработки:** 29 октября 2026 · **Автор:** northlinng (GitHub: [northlinng](https://github.com/northlinng))
 
 ## Стек и решения
 

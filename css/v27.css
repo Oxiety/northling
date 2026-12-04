@@ -108,40 +108,23 @@
 .oasis-page #oasisAlbums .album-tracks{columns:1}
 }
 
-/* ——— 2.7.5: без раздутых блоков ——— */
+/* ——— 2.7.5: окна без раздутости, стоят чуть вразнобой, как на настоящем столе ——— */
 html.js:not(.site-ready) .eyebrow[data-site-content]{visibility:visible}
-@media(min-width:1001px){
-  .desk>.win-apps{align-self:start}
-  .desk>.win-apps .apps{flex:none;grid-auto-rows:auto}
-  .desk>.win-hero{display:flex;flex-direction:column;justify-content:center}
-}
 .win-apps .apps{gap:10px}
 .win-apps .apps .card.app{min-height:0;padding:16px 18px}
-.win-contacts{align-self:start}
-@media(max-width:760px){
-  .wa-name{overflow-wrap:anywhere}
-}
-@media(min-width:1001px){
-  .desk>.win-apps{grid-row:auto;grid-column:1/8;align-self:stretch}
-  .desk>.win-apps .apps{flex:1;grid-auto-rows:1fr}
-  .desk>.win-about{align-self:stretch}
-  .desk>.win-contacts{grid-column:1/-1;grid-row:auto}
-  .win-contacts .buddies{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .win-contacts .section-head{display:block}
-  .desk>.win-apps .apps{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
 .win-contacts .contact .v{overflow-wrap:anywhere}
-.ab-proj .ab-proj-body{padding-right:56px}
-@media(max-width:760px){.ab-ct{padding-right:6px}.ab-ct-main{gap:10px}.ab-ct-main b{font-size:13px;overflow-wrap:anywhere}}
-.oasis-page .cards:not(#oasisSongs){align-items:stretch}
-h1.neon .acc[data-tx="title_accent"]{display:inline-block;margin-left:.25em}
 .win-contacts .contact-email .v{font-size:11.5px;letter-spacing:-.01em}
-@media(max-width:760px){.ab-ct-main b{font-size:12px;letter-spacing:-.02em}.ab-ct .ab-orbi{width:36px;height:36px}}
-/* главная: нижние окна в одну колонку, чтобы не растягивать друг друга */
 @media(min-width:1001px){
-  .desk>.win-apps,.desk>.win-about,.desk>.win-contacts{grid-column:1/-1!important;grid-row:auto;align-self:start}
-  .desk>.win-apps .apps{flex:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
-  .desk>.win-apps h2 br{display:none}
-  .desk>.win-apps h2:before{content:""}
-  .win-contacts .buddies{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .desk>.win-apps{align-self:start;margin-top:12px}
+  .desk>.win-apps .apps{flex:none;grid-auto-rows:auto}
+  .desk>.win-about{align-self:start}
+  .desk>.win-contacts{align-self:start;translate:10px 0}
+  .desk>.win-hero{display:flex;flex-direction:column;justify-content:center}
+  .desk>.win-photo{translate:0 10px}
+  main:not(.desk)>.sec:nth-of-type(odd)>.wrap,main:not(.desk)>div>.sec:nth-of-type(odd)>.wrap{translate:-10px 0}
+  main:not(.desk)>.sec:nth-of-type(even)>.wrap,main:not(.desk)>div>.sec:nth-of-type(even)>.wrap{translate:12px 0}
 }
+.ab-proj .ab-proj-body{padding-right:56px}
+.oasis-page .cards:not(#oasisSongs){align-items:start}
+h1.neon .acc[data-tx="title_accent"]{display:inline-block;margin-left:.25em}
+@media(max-width:760px){.ab-ct{padding-right:6px}.ab-ct-main{gap:10px}.ab-ct-main b{font-size:12px;letter-spacing:-.02em;overflow-wrap:anywhere}.ab-ct .ab-orbi{width:36px;height:36px}.wa-name{overflow-wrap:anywhere}}

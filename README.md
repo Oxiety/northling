@@ -2,7 +2,7 @@
 
 Личный сайт [northling.space](https://northling.space): арты, фотографии, Oasis, проекты, «рабочий стол» с игрушками и Bytebeat-студией. Стилистика Frutiger Aero / Y2K, три скина, светлая и тёмная тема.
 
-**Версия:** v2.6.5 · **Старт разработки:** 29 октября 2026 · **Автор:** northlinng (GitHub: [Oxiety](https://github.com/Oxiety))
+**Версия:** v2.7 · **Старт разработки:** 29 октября 2026 · **Автор:** northlinng (GitHub: [northlinng](https://github.com/northlinng))
 
 ## Стек и решения
 
@@ -12,14 +12,14 @@
 - `js/router.js` подменяет только `main`, поэтому плеер не прерывается при переходах.
 - Скины и темы на CSS-переменных (`data-skin`, `data-theme`); лёгкий режим для слабых устройств, поддержка `prefers-reduced-motion`.
 - Bytebeat считается в Web Worker (`js/bytebeat-worker.js`).
-- Хостинг: Vercel, домен задан в `CNAME`.
+- Хостинг: свой VPS с nginx.
 
 ## Структура
 
 ```
 index.html, about.html, arts.html, photos.html,
 oasis.html, webdev.html, interactive.html, anime.html   страницы
-css/        стили слоями: style → v26 → v261 → v262 → v263 → v264 (последний выигрывает)
+css/        стили слоями: style → v26 → v261 → v262 → v263 → v264 → v27 (последний выигрывает)
 js/         логика страниц, плеер, роутер, терминал, Bytebeat
 data/       контент в JSON
 admin/      админка

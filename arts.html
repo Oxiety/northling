@@ -7,15 +7,15 @@
 <meta name="description" content="Арты — Норт, Ноэль, галерея и мини-игра на сайте northling.">
 <meta property="og:title" content="Арты · northling">
 <meta property="og:description" content="Арты — Норт, Ноэль, галерея и мини-игра на сайте northling.">
-<meta property="og:image" content="img/night.jpg">
+<meta property="og:image" content="https://northling.space/img/night.jpg">
 <title>Арты · northling</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&family=Unbounded:wght@400..800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&family=Unbounded:wght@400..800&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.css?v=2651">
-<link rel="stylesheet" href="css/v26.css?v=2651">
-<link rel="stylesheet" href="css/v261.css?v=2651"><link rel="stylesheet" href="css/v262-skins.css?v=2651"><link rel="stylesheet" href="css/v262.css?v=2651"><link rel="stylesheet" href="css/v263.css?v=2651"><link rel="stylesheet" href="css/bytebeat.css?v=2651"><link rel="stylesheet" href="css/v264.css?v=2651">
+<link rel="stylesheet" href="css/style.css?v=270">
+<link rel="stylesheet" href="css/v26.css?v=270">
+<link rel="stylesheet" href="css/v261.css?v=270"><link rel="stylesheet" href="css/v262-skins.css?v=270"><link rel="stylesheet" href="css/v262.css?v=270"><link rel="stylesheet" href="css/v263.css?v=270"><link rel="stylesheet" href="css/bytebeat.css?v=270"><link rel="stylesheet" href="css/v264.css?v=270"><link rel="stylesheet" href="css/v27.css?v=270">
 <script>
 try { const saved = localStorage.getItem('northling-theme'); if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved; } catch (_) {}
 try { const sk = localStorage.getItem('northling-skin'); document.documentElement.dataset.skin = (sk === 'aero' || sk === 'fluent') ? sk : 'classic'; } catch (_) {}
@@ -61,21 +61,24 @@ if(s.perf==='on'||(s.perf!=='off'&&weak))r.add('lite');if(s.noAnim)r.add('no-ani
 <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
 </div></header>
 <main>
-
-<section class="hero"><div class="wrap hero-grid">
-<div class="hero-text">
-<span class="eyebrow pillish" data-site-content="arts_eyebrow">персонажи · визуальные истории</span>
-<h1><span data-site-content="arts_title">Личный</span><br><span class="grad" data-site-content="arts_title_accent">артбук.</span></h1>
+<section class="gal-head"><div class="wrap">
+<h1><span data-site-content="arts_title">Личный</span> <span class="grad" data-site-content="arts_title_accent">артбук.</span></h1>
 <p class="lead" data-site-content="arts_intro">Норт, Ноэль и арты без лишних объяснений.</p>
-<p class="muted small" data-site-content="arts_note">Персонажи мои. Арты тоже.</p>
-<div class="actions"><a class="btn primary" href="#gallery">В галерею <svg class="i " aria-hidden="true"><use href="#i-down"/></svg></a><a class="btn" href="#game">Сыграть <svg class="i " aria-hidden="true"><use href="#i-play"/></svg></a></div>
-</div>
-<div class="hero-visual">
-<div class="frame"><img data-site-image="arts_cover" data-site-image-fit="arts_cover_fit" data-site-image-alt="arts_cover_alt" alt="Норт и Ноэль под снегом" style="object-position:50% 32%" fetchpriority="high"></div>
-</div>
+<p class="muted small" data-site-content="arts_note">Персонажи мои. Арты тоже.</p><div class="actions"><a class="btn" href="#characters">Персонажи</a><a class="btn" href="#game">Мини-игра</a></div>
 </div></section>
-<div class="marquee" aria-hidden="true"><div class="marquee-track" data-site-marquee="arts_marquee"><div class="marquee-group"><span>northling</span><span>Норт</span><span>Ноэль</span><span>арты</span><span>britpop</span><span>90s rock</span><span>Oasis</span><span>webdev</span></div><div class="marquee-group"><span>northling</span><span>Норт</span><span>Ноэль</span><span>арты</span><span>britpop</span><span>90s rock</span><span>Oasis</span><span>webdev</span></div></div></div>
-<section class="sec"><div class="wrap">
+<section class="sec" id="gallery"><div class="wrap">
+<div class="gallery" data-gallery="arts"><p class="muted small">Загружаем…</p></div>
+</div></section>
+<dialog class="viewer" id="viewer" aria-label="Просмотр изображения">
+<div class="v-stage"><img alt="">
+<button class="v-btn v-prev" type="button" aria-label="Назад"><svg class="i" aria-hidden="true"><use href="#i-prev"/></svg></button>
+<button class="v-btn v-next" type="button" aria-label="Вперёд"><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button></div>
+<aside class="v-info"><span class="v-count"></span><h2 class="v-title"></h2><p class="v-meta"></p><div class="v-text"></div><a class="btn v-open" target="_blank" rel="noopener">Открыть оригинал</a></aside>
+<div class="v-strip"></div>
+<button class="v-btn v-close" type="button" aria-label="Закрыть"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+</dialog>
+
+<section class="sec" id="characters"><div class="wrap">
 <div class="section-head"><div><span class="eyebrow">главные герои</span><h2>Норт и Ноэль</h2></div><p data-site-content="arts_characters_intro">Два персонажа, два характера и достаточно поводов друг друга подъёбывать.</p></div>
 <div class="chars">
 <details class="card char rv">
@@ -94,16 +97,6 @@ if(s.perf==='on'||(s.perf!=='off'&&weak))r.add('lite');if(s.noAnim)r.add('no-ani
 </div></details>
 </div>
 <article class="card duo rv"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></span><div><h3 data-site-content="arts_duo_title">Их динамика</h3><p data-site-content="arts_duo_text">Подколы, споры и совместный бардак. Ладят лучше, чем готовы признать, — и любят друг друга, просто каждый по-своему.</p></div></article></div></section>
-<section class="sec" id="gallery"><div class="wrap">
-<div class="section-head"><div><span class="eyebrow" data-site-content="arts_gallery_eyebrow">галерея</span><h2 data-site-content="arts_gallery_title">Арты</h2></div><p data-site-content="arts_gallery_intro">Иллюстрации и визуальные истории. Нажми на изображение, чтобы открыть его крупнее.</p></div>
-<div class="gallery" data-gallery="arts"><p class="muted small">Загружаем арты…</p></div>
-</div></section>
-<div class="lb" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр арта">
-<button class="btn close" type="button" aria-label="Закрыть"><svg class="i " aria-hidden="true"><use href="#i-close"/></svg></button>
-<button class="btn prev" type="button" aria-label="Предыдущий арт"><svg class="i " aria-hidden="true"><use href="#i-prev"/></svg></button>
-<button class="btn next" type="button" aria-label="Следующий арт"><svg class="i " aria-hidden="true"><use href="#i-next"/></svg></button>
-<figure><img src="" alt=""><figcaption></figcaption></figure>
-</div>
 <section class="sec" id="game"><div class="wrap">
 <div class="section-head"><div><span class="eyebrow" data-site-content="arts_game_eyebrow">мини-игра · match three</span><h2 data-site-content="arts_game_title">Норт против Ноэля</h2></div><p data-site-content="arts_game_intro">Меняй местами соседние плитки, собирай три одинаковых символа и набирай очки.</p></div>
 <div class="card game rv">
@@ -118,26 +111,26 @@ if(s.perf==='on'||(s.perf!=='off'&&weak))r.add('lite');if(s.noAnim)r.add('no-ani
 
 </main>
 <footer class="footer"><div class="wrap footrow">
-<div><div class="footbrand">northling<span>.</span></div><p>Личный сайт northling.</p><p>Собрано с помощью Claude, вайб-кодинга и ручной доводки.</p></div>
-<div class="right"><a class="btn bug-report" href="https://t.me/m0rning_glory" target="_blank" rel="noopener noreferrer">Сообщить о багах</a><p>Напиши в Telegram: <a href="https://t.me/m0rning_glory" target="_blank" rel="noopener noreferrer">@m0rning_glory</a></p><p>© 2026 northling. Все права на персонажей и материалы принадлежат их автору.</p><p class="mono">HTML · CSS · JavaScript · v2.6.5</p></div>
+<div><div class="footbrand">northling<span>.</span></div><p>Личный сайт и портфолио northling.</p><p>Я использую ИИ в своей работе для реализации своих идей, однако стараюсь не зависеть от его использования и прохожу обучение в колледже.</p></div>
+<div class="right"><a class="btn bug-report" href="https://t.me/m0rning_glory" target="_blank" rel="noopener noreferrer">Сообщить о багах</a><p>Напиши в Telegram: <a href="https://t.me/m0rning_glory" target="_blank" rel="noopener noreferrer">@m0rning_glory</a></p><p>© 2026 northling. Все права на персонажей и материалы принадлежат их автору.</p><p class="mono">HTML · CSS · JavaScript · v2.7</p></div>
 </div></footer>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="js/core.js?v=2651"></script>
-<script src="js/gallery.js?v=2651"></script>
-<script src="js/oasis.js?v=2651"></script>
-<script src="js/content.js?v=2651"></script>
-<script src="js/main.js?v=2651"></script>
-<script src="js/game.js?v=2651"></script>
-<script src="js/fx.js?v=2651"></script>
-<script src="js/arcade.js?v=2651"></script>
-<script src="js/anime.js?v=2651"></script>
-<script src="js/terminal.js?v=2651"></script>
-<script src="js/about.js?v=2651"></script>
-<script src="js/bytebeat.js?v=2651"></script>
-<script src="js/toys.js?v=2651"></script>
-<script src="js/aero.js?v=2651"></script>
-<script src="js/settings.js?v=2651"></script>
-<script src="js/player.js?v=2651" defer></script>
-<script src="js/ipod.js?v=2651" defer></script>
-<script src="js/router.js?v=2651"></script>
+<script src="js/core.js?v=270"></script>
+<script src="js/gallery.js?v=270"></script>
+<script src="js/oasis.js?v=270"></script>
+<script src="js/content.js?v=270"></script>
+<script src="js/main.js?v=270"></script>
+<script src="js/game.js?v=270"></script>
+<script src="js/fx.js?v=270"></script>
+<script src="js/arcade.js?v=270"></script>
+<script src="js/anime.js?v=270"></script>
+<script src="js/terminal.js?v=270"></script>
+<script src="js/about.js?v=270"></script>
+<script src="js/bytebeat.js?v=270"></script>
+<script src="js/toys.js?v=270"></script>
+<script src="js/aero.js?v=270"></script>
+<script src="js/settings.js?v=270"></script>
+<script src="js/player.js?v=270" defer></script>
+<script src="js/ipod.js?v=270" defer></script>
+<script src="js/router.js?v=270"></script>
 </body></html>

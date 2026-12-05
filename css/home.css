@@ -1,6 +1,5 @@
 /* Главная 3.0: цвета и окна из темы, здесь только раскладка и размеры. */
 
-.home3 .home-role{margin:0 0 16px;font:800 13px/1.5 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 html[data-theme] .home3 .home-wordmark{margin-bottom:10px}
 .home3 .home-reroll{display:block;margin:14px auto 0}
 
@@ -45,6 +44,3 @@ html[data-theme] .home3 :is(.win-apps,.win-contacts) h2:after{display:none}
   .home3>.win-apps .app p{font-size:12.5px}
   .home3>.win-apps .app .go{display:none}
 }
-
-/* роль уже написана под логотипом, второй раз не показываем */
-html[data-theme] .home3 .wa-role{display:none}

@@ -1,0 +1,37 @@
+/* Внутренние страницы 3.0: только раскладка и размеры, цвета и окна из темы. */
+
+/* галереи: шапка уже основной части, как отдельное окошко */
+html[data-theme] :is(.arts3,.photos3) .gal-head>.wrap{width:min(860px,calc(100% - 40px))}
+
+@media(min-width:1001px){
+  /* обо мне: окна в две колонки вместо одной длинной стопки */
+  .ab26 .ab-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+  .ab26 .ab-pane{margin:0;padding:22px 24px}
+  .ab26 :is(#abBio,#abFacts,#abProj,#abContacts){grid-column:1/-1}
+  .ab26 #abContacts{width:94%;justify-self:center}
+  .ab26 .ab-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .ab26 .ab-bars{grid-template-columns:minmax(0,1fr);gap:28px}
+  .ab26 #abSkills{align-self:stretch}
+  .ab26 #abExp{translate:0 10px}
+  .ab26 .ab-projs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .ab26 .ab-cts{display:flex;flex-wrap:wrap;gap:12px}
+  .ab26 .ab-cts>*{flex:1 1 300px}
+
+  /* арты: персонажи и игра поуже галереи */
+  html[data-theme] .arts3 #characters>.wrap{width:min(940px,calc(100% - 40px))}
+  html[data-theme] .arts3 #game>.wrap{width:min(780px,calc(100% - 40px))}
+
+  /* Oasis: короткие списки стоят парами */
+  main.oasis3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;width:min(1120px,calc(100% - 40px));margin-inline:auto;align-items:start}
+  .oasis3>*{grid-column:1/-1;min-width:0}
+  html[data-theme] .oasis3>.sec>.wrap{width:100%;translate:none}
+  html[data-theme] .oasis3>.oasis-songs,html[data-theme] .oasis3>.oasis-deepcuts{grid-column:1}
+  html[data-theme] .oasis3>.oasis-b-sides,html[data-theme] .oasis3>#listen{grid-column:2;margin-top:16px}
+  .oasis-page .oasis3 #oasisSongs.tracklist{grid-template-columns:minmax(0,1fr)}
+  .oasis-page .oasis3 .bside-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .oasis3 #listen .cards{grid-template-columns:minmax(0,1fr);gap:10px}
+
+  /* webdev: терминал не на всю ширину */
+  html[data-theme] .webdev3>.hero>.wrap{width:min(900px,calc(100% - 40px))}
+  html[data-theme] .webdev3 #termSection>.wrap{width:min(860px,calc(100% - 40px))}
+}

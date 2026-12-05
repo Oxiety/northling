@@ -21,7 +21,7 @@
 .sec>.wrap .eyebrow,.hero>.wrap .eyebrow,.win>.eyebrow{cursor:grab}
 .nl-dragging{cursor:grabbing!important;z-index:30!important;box-shadow:0 34px 80px var(--shadow),0 0 0 2px rgba(255,255,255,.35)!important;transition:box-shadow .2s!important;scale:1.012}
 .nl-dragging .eyebrow{cursor:grabbing}
-.nl-min{overflow:hidden!important;padding-bottom:0!important}
+.nl-min{overflow:hidden!important}
 .nl-min>*:not(.eyebrow):not(.nl-wc):not(.hero-text){opacity:0;pointer-events:none}
 .nl-min .hero-text>*:not(.eyebrow){opacity:0;pointer-events:none}
 .nl-min{transition-delay:0s!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}
@@ -133,13 +133,12 @@ html[data-skin="fluent"] body .bg:before,html[data-skin="fluent"] body .bg:after
 html[data-skin="fluent"] .aero-bubbles,html[data-skin="fluent"] .aero-spark{display:none!important}
 html[data-skin="fluent"] .amb i{filter:blur(30px)}
 /* окна: матовый акрил, тонкая рамка, плоский заголовок */
-html[data-skin="fluent"] .sec>.wrap,html[data-skin="fluent"] .hero>.wrap,html[data-skin="fluent"] .win{
-  border-radius:12px;border:1px solid var(--line2);
+html[data-skin="fluent"] .sec>.wrap,html[data-skin="fluent"] .hero>.wrap,html[data-skin="fluent"] .win{border:1px solid var(--line2);
   background:linear-gradient(180deg,var(--g-top) 0,var(--g-mid) 80px,var(--g-low) 100%),var(--win);
   -webkit-backdrop-filter:blur(30px) saturate(1.4);backdrop-filter:blur(30px) saturate(1.4);
   box-shadow:0 14px 40px var(--shadow),0 1px 0 rgba(255,255,255,.07) inset}
 html[data-skin="fluent"] .sec>.wrap:before,html[data-skin="fluent"] .hero>.wrap:before,html[data-skin="fluent"] .win:before{
-  height:36px;border-radius:12px 12px 0 0;background:linear-gradient(180deg,var(--wtb1),var(--wtb2));border-bottom:1px solid var(--line);box-shadow:none}
+  height:36px;background:linear-gradient(180deg,var(--wtb1),var(--wtb2));border-bottom:1px solid var(--line);box-shadow:none}
 html[data-skin="fluent"] .eyebrow{color:var(--soft);text-shadow:none;font-weight:700;letter-spacing:.02em;height:36px!important}
 html[data-skin="fluent"] .eyebrow:before{color:var(--accent)!important;text-shadow:none!important;content:"◆"!important;font-size:9px!important}
 /* кнопки окна плоские, Fluent-глифы */
@@ -275,7 +274,7 @@ html[data-theme="light"] .section-head h2{text-shadow:0 2px 0 rgba(255,255,255,.
 html[data-theme] .tag,html[data-theme] .status{font-family:var(--display);letter-spacing:.02em}
 
 /* ═══ баннер «Обо мне» на главной (первое окно после шапки) ═══ */
-.win-about{grid-column:1/-1;display:grid!important;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3.4vw,44px);align-items:center;padding:64px clamp(20px,3.6vw,46px) 34px;cursor:pointer;
+.win-about{display:grid!important;cursor:pointer;
   transition:box-shadow .35s var(--ease,ease),translate .6s cubic-bezier(.34,1.56,.64,1),height .35s,opacity .3s,scale .3s,transform .35s var(--ease,ease)}
 .win-about:hover{transform:translateY(-4px);box-shadow:0 26px 60px var(--shadow),0 0 36px var(--orb-glow),inset 0 1px 0 #fff}
 .wa-link{position:absolute;left:0;right:0;top:40px;bottom:0;z-index:4;border-radius:0 0 12px 12px}
@@ -302,12 +301,12 @@ html[data-theme="light"] .wa-name{background:linear-gradient(180deg,var(--accent
 .wa-intro{margin:0 0 20px;max-width:62ch;font-size:clamp(16px,1.5vw,18px);line-height:1.75}
 .wa-go{pointer-events:none}
 html.hide-about .win-about{display:none!important}
-@media(max-width:760px){.win-about{grid-template-columns:1fr;justify-items:center;text-align:center;padding:60px 18px 26px}.wa-link{top:40px}}
+@media(max-width:760px){.win-about{grid-template-columns:1fr}.wa-link{top:40px}}
 
 /* ═══ 2.6.2.2: настоящие кнопки окон ═══ */
 .sec>.wrap:after,.hero>.wrap:after,.win:after{background:none!important;display:none}
 .nl-wc{position:absolute;right:10px;top:8px;z-index:7;display:flex;gap:6px}
-.nl-wc i{display:grid;place-items:center;width:23px;height:23px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.92);color:#fff;cursor:default;pointer-events:none;font-style:normal;
+.nl-wc i{display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.92);color:#fff;cursor:default;pointer-events:none;font-style:normal;
   background:radial-gradient(circle at 50% 8%,rgba(255,255,255,.95) 0,rgba(255,255,255,.34) 42%,rgba(255,255,255,.08) 43%,rgba(255,255,255,.4) 100%);
   box-shadow:0 1px 3px rgba(0,30,90,.45),inset 0 -3px 5px rgba(0,30,100,.25);transition:transform .15s,box-shadow .2s,filter .2s}
 .nl-wc i svg{width:12px;height:12px;filter:drop-shadow(0 1px 1px rgba(0,20,80,.6))}
@@ -322,7 +321,7 @@ html[data-skin="fluent"] .nl-wc{top:7px;right:12px}
 .nl-max.win-hero,.nl-max.win-about{display:flex!important;flex-direction:column;justify-content:center}
 .nl-ph{visibility:hidden}
 .nl-max .nl-wc{position:sticky;float:right;margin:-52px -2px 0 0;top:8px}
-@media(max-width:760px){.nl-max{inset:8px 8px 70px 8px!important}.nl-wc i{width:26px;height:26px}.nl-wc{gap:5px}}
+@media(max-width:760px){.nl-max{inset:8px 8px 70px 8px!important}.nl-wc{gap:5px}}
 
 /* ═══ главная: три окна вместе — «что здесь есть» слева, справа «обо мне» над «контактами» ═══ */
 .win-apps{grid-row:span 2}
@@ -365,7 +364,7 @@ html[data-skin="aero"] body,html[data-skin="fluent"] body{background:transparent
 
 /* ═══ кнопки мини-окон рабочего стола («Интерактивная») — тоже круглые ═══ */
 .xw-btns{gap:6px;margin:7px 9px 0 0;align-self:flex-start}
-.xw-btns button,.xw-btns .xw-x{width:22px;height:22px;padding:0;border-radius:50%!important;border:1px solid rgba(255,255,255,.92)!important;
+.xw-btns button,.xw-btns .xw-x{width:22px;height:22px;padding:0;border:1px solid rgba(255,255,255,.92)!important;
   background:radial-gradient(circle at 50% 8%,rgba(255,255,255,.95) 0,rgba(255,255,255,.34) 42%,rgba(255,255,255,.08) 43%,rgba(255,255,255,.4) 100%);box-shadow:0 1px 3px rgba(0,30,90,.45),inset 0 -3px 5px rgba(0,30,100,.25)}
 .xw-btns .xw-x{background:radial-gradient(circle at 50% 8%,rgba(255,220,210,.95) 0,rgba(255,110,90,.8) 40%,#c8200f 41%,#f27a64 100%)!important}
 .xw-btns button:hover{filter:none;transform:translateY(-1px) scale(1.08);box-shadow:0 0 12px rgba(255,255,255,.95)}

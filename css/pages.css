@@ -171,9 +171,9 @@ html.no-anim .bb-status[data-k=wait] i{animation:none}
 @media(min-width:1001px){
   .desk>.win-hero{align-self:stretch}
   .desk>.win-photo{transform:none}
-  .desk>.win-apps{align-self:stretch;display:flex;flex-direction:column}
+  .desk>.win-apps{display:flex;flex-direction:column}
   .desk>.win-apps .section-head{flex:none}
-  .desk>.win-apps .apps{flex:1;grid-auto-rows:1fr}
+
 }
 /* пять контактов вместо четырёх: чуть плотнее */
 .win-contacts .buddies{gap:10px}
@@ -209,7 +209,7 @@ html[data-skin] .contact-github .ico{color:#fff;border-color:rgba(255,255,255,.8
 .gal-head h1{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 12px}
 .gal-head p{margin:6px auto;max-width:70ch}
 .gal-head .actions{justify-content:center;margin-top:16px}
-.gal-head+.sec{padding-top:24px}
+
 .ai-note{max-width:70ch;margin:14px 0 0;padding-left:14px;border-left:3px solid var(--accent);color:var(--soft)}
 
 .gallery[data-gallery]{display:flex;flex-wrap:wrap;gap:12px}

@@ -30,7 +30,6 @@
 html.no-anim .sec>.wrap,html.no-anim .hero>.wrap,html.no-anim .win{transition:none}
 html.no-anim .nl-pop{animation:none}
 
-
 /* ═══ iPod: лавандовый экран ═══ */
 .ipod{--lcd-a:#efe8ff;--lcd-b:#cdbff6;--lcd-ink:#2a1d6e;--lcd-sel:#5a35d8;--lcd-selink:#fff}
 .ipod-head{border-bottom-color:rgba(42,29,110,.3);background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.25))}

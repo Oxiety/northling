@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """
-Генератор css/v262-skins.css (запускать из корня проекта: python3 tools/gen_skin_colors.py).
+Генератор css/skins-auto.css (запускать из корня проекта: python3 tools/gen_skin_colors.py).
 
 Зачем: в стилях сотни захардкоженных фиолетовых и розовых цветов (градиенты, тени, свечения). Вместо ручной подгонки каждого,
 скрипт берёт все правила, где есть такие цвета, и для скинов Aero и Fluent выпускает копии с цветами, сдвинутыми по оттенку:
   Aero:   фиолетовый -> голубой (hue 207), розовый -> мятно-зелёный (hue 150)
   Fluent: фиолетовый -> индиго (hue 232, чуть тусклее), розовый -> бирюзовый (hue 172)
 В Oasis красные, а во Fluent ещё и зелёные webdev-цвета тоже уходят в палитру скина.
-Глобальные переменные (на html / :root / body) не трогаются: их задаёт css/v262.css; переменные внутри компонентов (.arcade-page{--pg}, .ab-proj{--tile}) пересчитываются. После правок в style.css / v26.css / v261.css / v262.css запусти заново.
+Глобальные переменные (на html / :root / body) не трогаются: их задаёт css/skins.css; переменные внутри компонентов (.arcade-page{--pg}, .ab-proj{--tile}) пересчитываются. После правок в base.css / skins.css запусти заново.
 """
 import re, colorsys, sys, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = ["css/style.css", "css/v26.css", "css/v261.css"]
-V262 = "css/v262.css"
-OUT = "css/v262-skins.css"
+SRC = ["css/base.css"]
+V262 = "css/skins.css"
+OUT = "css/skins-auto.css"
 
 def strip_comments(s): return re.sub(r"/\*.*?\*/", "", s, flags=re.S)
 

@@ -32,7 +32,7 @@ NL.setTheme=theme=>{                              // сменить тему и 
   applyTheme(theme);
   try{localStorage.setItem('northling-theme',theme==='light'?'light':'dark')}catch{}
 };
-/* ——— скины: classic | aero | fluent (css/v262.css) ——— */
+/* ——— скины: classic | aero | fluent (css/skins.css) ——— */
 const SKINS=['classic','aero','fluent'];
 NL.setSkin=skin=>{
   const v=SKINS.includes(skin)?skin:'classic';

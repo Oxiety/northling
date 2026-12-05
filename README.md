@@ -19,7 +19,7 @@
 ```
 index.html, about.html, arts.html, photos.html,
 oasis.html, webdev.html, interactive.html, anime.html   страницы
-css/        стили слоями: style → v26 → v261 → v262 → v263 → v264 → v27 (последний выигрывает)
+css/        base → skins-auto (генерируется) → skins → pages (порядок важен)
 js/         логика страниц, плеер, роутер, терминал, Bytebeat
 data/       контент в JSON
 admin/      админка

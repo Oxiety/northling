@@ -11,7 +11,7 @@
 """
 import re, colorsys, sys, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = ["css/base.css"]
+SRC = ["css/base.css", "css/theme.css", "css/player.css", "css/interactive.css", "css/toys-about.css", "css/tiles.css"]
 V262 = "css/skins.css"
 OUT = "css/skins-auto.css"
 

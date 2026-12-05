@@ -19,7 +19,7 @@
 ```
 index.html, about.html, arts.html, photos.html,
 oasis.html, webdev.html, interactive.html, anime.html   страницы
-css/        base → skins-auto (генерируется) → skins → pages (порядок важен)
+css/        base → theme → player → interactive → toys-about → tiles → skins-auto (генерируется) → skins → pages (порядок важен)
 js/         логика страниц, плеер, роутер, терминал, Bytebeat
 data/       контент в JSON
 admin/      админка

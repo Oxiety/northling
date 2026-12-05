@@ -29,7 +29,7 @@
     bubbles.append(b);
   }
   document.body.prepend(bubbles);
-  /* мягкие цветные свечения за страницей (цвет задаётся переменными --amb1..3 в css/base.css) */
+  /* мягкие цветные свечения за страницей (цвет задаётся переменными --amb1..3 в css/tiles.css) */
   const amb = document.createElement("div"); amb.className = "amb"; amb.setAttribute("aria-hidden", "true"); amb.innerHTML = "<i></i><i></i><i></i>"; document.body.prepend(amb);
 
   /* ——— 2. полоска загрузки ——— */

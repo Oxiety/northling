@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="css/base.css?v=302"><link rel="stylesheet" href="css/theme.css?v=302"><link rel="stylesheet" href="css/player.css?v=302"><link rel="stylesheet" href="css/interactive.css?v=302"><link rel="stylesheet" href="css/toys-about.css?v=302"><link rel="stylesheet" href="css/tiles.css?v=302"><link rel="stylesheet" href="css/skins-auto.css?v=302"><link rel="stylesheet" href="css/skins.css?v=302"><link rel="stylesheet" href="css/pages.css?v=302">
+<script>
+try { const saved = localStorage.getItem('northling-theme'); if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved; } catch (_) {}
+try { const sk = localStorage.getItem('northling-skin'); document.documentElement.dataset.skin = (sk === 'aero' || sk === 'fluent') ? sk : 'classic'; } catch (_) {}
+document.documentElement.classList.add('js');
+try{if(localStorage.getItem('northling-biz')==='1')document.documentElement.classList.add('biz')}catch(_){}
+/* 2.6: скрытые вкладки (список приходит из data/site.json, поле hidden_tabs; здесь только чтобы не мигало) */
+try{const h=(localStorage.getItem('northling-hidden')||'').split('|');h.forEach(k=>/^[a-z-]+$/.test(k)&&document.documentElement.classList.add('hide-'+k))}catch(_){}
+window.__nlSite=fetch('data/site.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(new Error('site.json'))); window.__nlSite.catch(()=>{});
+/* Настройки посетителя (js/settings.js) применяем сразу, до отрисовки: оптимизация и анимации */
+try{const n=navigator,m=n.deviceMemory,c=n.hardwareConcurrency,d=n.connection,r=document.documentElement.classList;let s={};try{s=JSON.parse(localStorage.getItem('northling-settings'))||{}}catch(_){}
+const weak=(m&&m<=2)||(c&&c<=2)||(d&&d.saveData)||(c&&c<=4&&m&&m<=4);
+if(s.perf==='on'||(s.perf!=='off'&&weak))r.add('lite');if(s.noAnim)r.add('no-anim')}catch(_){}
+</script>

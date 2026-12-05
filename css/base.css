@@ -1120,7 +1120,7 @@ html.lite .bg i,html.lite .bg:before,html.lite .bg:after,html.lite body:after{an
 .app-photos .ico{background:radial-gradient(circle at 50% 6%,rgba(255,255,255,.95) 0,rgba(255,255,255,.18) 46%,transparent 47%),linear-gradient(180deg,#8fe6ff,#1f8bd6 58%,#5cc4f5)}
 
 /* =====================================================================
-   v2.2: без мелькания старого текста + кадрирование картинок
+   без мелькания старого текста + кадрирование картинок
    ===================================================================== */
 
 /* Пока не пришли тексты из админки (data/site.json), не показываем тексты по умолчанию из HTML.
@@ -1140,11 +1140,11 @@ img.fit{object-position:var(--ox,50%) var(--oy,50%)!important;transform:scale(va
 
 }
 
-/* ===== 2.3: логотип n. в кружке таскбара ===== */
+/* ===== логотип n. в кружке таскбара ===== */
 .orb .nlogo{width:28px;height:28px;display:block;filter:drop-shadow(0 1px 3px rgba(40,10,130,.55))}
 .brand:hover .orb .nlogo{filter:drop-shadow(0 0 6px #ffb6ee)}
 
-/* ===== 2.3: плавное открытие / закрытие окон (плеер, настройки, ретро) ===== */
+/* ===== плавное открытие / закрытие окон (плеер, настройки, ретро) ===== */
 .player,.settings,.ipod{opacity:0;transform:translateY(14px) scale(.96);transform-origin:bottom right;pointer-events:none;
   transition:opacity .26s ease,transform .3s cubic-bezier(.2,.9,.3,1.1)}
 .player.is-open,.settings.is-open,.ipod.is-open{opacity:1;transform:none;pointer-events:auto}
@@ -1152,7 +1152,7 @@ img.fit{object-position:var(--ox,50%) var(--oy,50%)!important;transform:scale(va
 @media(prefers-reduced-motion:reduce){.player,.settings,.ipod{transition:none}}
 html.no-anim .player,html.no-anim .settings,html.no-anim .ipod{transition:none}
 
-/* ===== 2.3: ретро-плеер ===== */
+/* ===== ретро-плеер ===== */
 .ipod{position:fixed;right:12px;bottom:68px;z-index:75;width:292px;padding:16px 16px 22px;border-radius:30px;
   display:flex;flex-direction:column;align-items:center;gap:18px;
   --body-a:#f1eefb;--body-b:#cfc6ec;--wheel:#fff;--wheel-ink:#5a4f86;--cbtn:#e3ddf6;
@@ -1218,7 +1218,7 @@ html.no-anim .ipod-view{animation:none!important}
 .irow{cursor:default}
 
 /* =====================================================================
-   2.4: Интерактивчик, Аниме-уголок, появление при прокрутке
+   Интерактивчик, Аниме-уголок, появление при прокрутке
    ===================================================================== */
 .btn.ghost{background:transparent}
 .arc-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:30px 26px;width:min(1180px,calc(100% - 40px));margin:14px auto 60px;align-items:start}
@@ -1310,7 +1310,7 @@ html.konami{animation:konami 2.4s ease}
 @media(prefers-reduced-motion:reduce){html.konami{animation:none}.room-vhs{animation:none}.reveal{opacity:1;translate:none;transition:none}}
 .btn[hidden],#termMatrix[hidden]{display:none!important}
 
-/* 2.4: в таскбаре теперь 7 вкладок, на средних экранах сжимаем кнопки */
+/* в таскбаре теперь 7 вкладок, на средних экранах сжимаем кнопки */
 @media(min-width:761px) and (max-width:1180px){
   html[data-theme] nav a{padding:0 11px;font-size:13px}
   html[data-theme] nav{gap:4px}
@@ -1323,7 +1323,7 @@ html.konami{animation:konami 2.4s ease}
 }
 
 /* =====================================================================
-   2.4.1: Интерактивчик, версия «угар». Цвета те же, что у всего сайта
+   Интерактивчик, версия «угар». Цвета те же, что у всего сайта
    (сиреневый, розовый, голубой), просто громче.
    ===================================================================== */
 .arcade-page{--pg:linear-gradient(180deg,#c6adff 0,#7a4cf0 49%,#5a2fd0 50%,#8a63f2 100%);--gold:#ffd24a;--pink:#ff9fe5;--cy:#9fe9ff}
@@ -1404,7 +1404,7 @@ html.no-anim .bulbs,html.no-anim .neon,html.no-anim .ticker .tk{animation:none}
 @media(prefers-reduced-motion:reduce){.bulbs,.neon,.ticker .tk,.shake,.crash-box.boom,.ad{animation:none!important}}
 
 /* =====================================================================
-   2.4.1: Аниме-уголок. Пиксельный стиль, свой фон и шрифты.
+   Аниме-уголок. Пиксельный стиль, свой фон и шрифты.
    Всё внутри body.anime-page, остальной сайт не трогаем.
    ===================================================================== */
 .anime-page{--px:"Press Start 2P","VT323",monospace;--jp:"DotGothic16","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;--vt:"VT323","DotGothic16",monospace;
@@ -1481,20 +1481,20 @@ html.no-anim .bulbs,html.no-anim .neon,html.no-anim .ticker .tk{animation:none}
 @media(prefers-reduced-motion:reduce){.q-jp:after,.g-card.pop{animation:none}}
 html.no-anim .q-jp:after,html.no-anim .g-card.pop{animation:none}
 
-/* 2.4.1: страница скрыта, пока не подставились тексты из json (js/fx.js, NL.loadTx) */
+/* страница скрыта, пока не подставились тексты из json (js/fx.js, NL.loadTx) */
 #arcade,#anime{transition:opacity .25s}
 .tx-wait{opacity:0;animation:txshow .01s 2.5s forwards}
 @keyframes txshow{to{opacity:1}}
 .stats i{font-style:normal}
 
 /* =====================================================================
-   2.5 — ДЕЛОВОЙ РЕЖИМ и страница «Обо мне»
+   ДЕЛОВОЙ РЕЖИМ и страница «Обо мне»
    ===================================================================== */
 html.biz [data-furry]{display:none!important}
 html.biz .win-hero{grid-column:1/-1}
 .about-page main{gap:26px}
 .about-page .tx-wait{opacity:0}
-/* (старые стили «Обо мне» удалены в 2.6, новые лежат в css/v26.css) */
+/* (стили «Обо мне» ниже и в skins.css) */
 /* =====================================================================
    northling 2.6 — подключается ПОСЛЕ style.css на всех страницах
    ---------------------------------------------------------------------
@@ -2053,7 +2053,7 @@ html[data-theme] .hero-visual .frame{box-shadow:0 0 0 7px rgba(255,255,255,.16),
 /* мелочи */
 .status{width:fit-content;max-width:100%}
 
-/* ═══ мобильная правка 2.6.1.1 ═══ */
+/* ═══ мобильная правка ═══ */
 @media(max-width:760px){
   .win-apps .app,.win-contacts .contact{padding:12px 14px;gap:12px;border-radius:20px}
   .win-apps .app{grid-template-columns:52px minmax(0,1fr)!important;align-items:center}

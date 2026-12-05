@@ -213,7 +213,7 @@ html[data-skin="fluent"] nav a{text-shadow:none}
 .sec>.wrap .eyebrow,.hero>.wrap .eyebrow,.win>.eyebrow{user-select:none;-webkit-user-select:none}
 
 /* =====================================================================
-   2.6.2.1 — круглые кнопки, единая палитра скинов, баннер «Обо мне», Windows 7 в Aero
+   круглые кнопки, единая палитра скинов, баннер «Обо мне», Windows 7 в Aero
    ===================================================================== */
 /* ═══ круглые кнопки окна (все скины) ═══ */
 /* крестик не закрывает, а встряхивает окно */
@@ -303,7 +303,7 @@ html[data-theme="light"] .wa-name{background:linear-gradient(180deg,var(--accent
 html.hide-about .win-about{display:none!important}
 @media(max-width:760px){.win-about{grid-template-columns:1fr}.wa-link{top:40px}}
 
-/* ═══ 2.6.2.2: настоящие кнопки окон ═══ */
+/* ═══ настоящие кнопки окон ═══ */
 .sec>.wrap:after,.hero>.wrap:after,.win:after{background:none!important;display:none}
 .nl-wc{position:absolute;right:10px;top:8px;z-index:7;display:flex;gap:6px}
 .nl-wc i{display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.92);color:#fff;cursor:default;pointer-events:none;font-style:normal;

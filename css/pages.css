@@ -1,4 +1,4 @@
-/* ═══ v2.6.3 — «Конфетка»: чистые заголовки без сетки, окна по ширине, полировка ═══
+/* ═══ чистые заголовки без сетки, окна по ширине, полировка ═══
    Грузится последним. Только переменные (--outline, --hot, --accent2), поэтому скины Aero и Fluent красятся сами,
    gen_skin_colors.py для этого файла не нужен.
 
@@ -153,7 +153,7 @@ html.no-anim .bb-status[data-k=wait] i{animation:none}
   .bb-vol input{width:70px}
   .ap-bb textarea[data-k=code]{height:150px}
 }
-/* ═══ v2.6.5 — «Ровно»: выравнивание окон, раздел webdev, GitHub ═══
+/* ═══ выравнивание окон, раздел webdev, GitHub ═══
    Грузится последним. Только переменные темы, поэтому скины подхватывают сами.
 
    1. Шахматное смещение окон (style.css, «шахматное смещение окон») убрано: окна разной ширины, прижатые
@@ -204,7 +204,7 @@ html[data-skin] .contact-github .ico{color:#fff;border-color:rgba(255,255,255,.8
   .dev-card.featured{grid-column:auto}
   .dev-card .dev-links .btn{flex:1 1 auto}
 }
-/* v2.7: галерея артов и фоток, просмотрщик, подпись про ИИ. Грузится последним. */
+/* галерея артов и фоток, просмотрщик, подпись про ИИ. Грузится последним. */
 .gal-head{padding:110px 0 0;text-align:center}
 .gal-head h1{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 12px}
 .gal-head p{margin:6px auto;max-width:70ch}
@@ -250,7 +250,7 @@ html[data-skin] .contact-github .ico{color:#fff;border-color:rgba(255,255,255,.8
   .v-prev,.v-next{display:none}
 }
 
-/* ——— 2.7.1: окна на галереях, новая Oasis, лёгкое освежение ——— */
+/* ——— окна на галереях, новая Oasis, лёгкое освежение ——— */
 .hero.gal-head{padding:96px 0 0}
 .gal-head+.sec{padding-top:18px}
 .sec>.wrap .section-head h2{text-wrap:balance}
@@ -314,7 +314,7 @@ html[data-skin] .contact-github .ico{color:#fff;border-color:rgba(255,255,255,.8
 .oasis-page #oasisAlbums .album-tracks{columns:1}
 }
 
-/* ——— 2.7.5: окна без раздутости, стоят чуть вразнобой, как на настоящем столе ——— */
+/* ——— окна без раздутости, стоят чуть вразнобой, как на настоящем столе ——— */
 html.js:not(.site-ready) .eyebrow[data-site-content]{visibility:visible}
 .win-apps .apps{gap:10px}
 .win-apps .apps .card.app{min-height:0;padding:16px 18px}

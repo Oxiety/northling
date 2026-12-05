@@ -35,3 +35,6 @@ html[data-theme] :is(.arts3,.photos3) .gal-head>.wrap{width:min(860px,calc(100% 
   html[data-theme] .webdev3>.hero>.wrap{width:min(900px,calc(100% - 40px))}
   html[data-theme] .webdev3 #termSection>.wrap{width:min(860px,calc(100% - 40px))}
 }
+
+/* светлая классика: крупные заголовки были белыми на белом */
+html[data-theme="light"][data-skin="classic"] :is(.oasis3 .oasis-display,.oasis3 .oasis-display span:not(.grad),.webdev3 .hero h1){color:var(--text);-webkit-text-fill-color:var(--text)}
